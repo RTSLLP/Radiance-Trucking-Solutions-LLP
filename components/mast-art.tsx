@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { Wordmark } from "./wordmark"
 import { Folders, Route, Truck } from "lucide-react"
 import { plans } from "@/lib/rts"
 
@@ -161,18 +162,67 @@ function PlanPair() {
   )
 }
 
+// Use the original banner's coordinate space for both the art and the sign.
+// The trailer is 130 units high at the front and 75 at the rear.
+function trailerPoint(x: number, y: number): [number, number] {
+  const u = 0.115 + (0.73 * x) / 362
+  const v = 0.317 + (0.366 * y) / 104
+  const t = (130 * u) / (75 + 55 * u)
+  return [1472 + 158 * t, 509 + 74 * t + (130 - 55 * t) * v]
+}
+
+function TrailerPanel() {
+  return (
+    <svg
+      className="trailerPanel"
+      viewBox="0 0 1940 776"
+      fill="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="trailerInk" x1="0" y1="0" x2="0.3" y2="1">
+          <stop stopColor="#09172d" />
+          <stop offset=".52" stopColor="#142e4d" />
+          <stop offset=".86" stopColor="#081729" />
+          <stop offset="1" stopColor="#294361" />
+        </linearGradient>
+        <linearGradient id="trailerSun" x1="0" x2="1" y1="0" y2="0">
+          <stop stopColor="#050b19" stopOpacity=".2" />
+          <stop offset=".7" stopColor="white" stopOpacity="0" />
+          <stop offset="1" stopColor="#ffcb87" stopOpacity=".16" />
+        </linearGradient>
+      </defs>
+      <path d="M1472 509 1630 583 1630 658 1472 639Z" fill="url(#trailerInk)" />
+      {[23, 44, 64, 82, 98, 112, 125, 136, 146, 153].map((dx) => (
+        <path
+          key={dx}
+          d={`M${1472 + dx} ${509 + (74 * dx) / 158}V${639 + (19 * dx) / 158}`}
+          stroke="#dbe8ff"
+          strokeWidth=".5"
+          opacity=".13"
+        />
+      ))}
+      <Wordmark project={trailerPoint} />
+      <path d="M1472 509 1630 583 1630 658 1472 639Z" fill="url(#trailerSun)" />
+    </svg>
+  )
+}
+
 export function MastArt({ art }: { art: Illustration }) {
   if (art === "workflow") return <RoutePlan />
   if (art === "coverage") return <PlanPair />
   return (
     <div className="catalogueScene" aria-hidden="true">
-      <Image
-        src="/brand/cover.webp"
-        alt=""
-        width={1940}
-        height={776}
-        priority
-      />
+      <div className="cataloguePlate">
+        <Image
+          src="/brand/cover.webp"
+          alt=""
+          width={1940}
+          height={776}
+          priority
+        />
+        <TrailerPanel />
+      </div>
     </div>
   )
 }

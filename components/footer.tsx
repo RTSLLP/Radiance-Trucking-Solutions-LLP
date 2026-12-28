@@ -7,10 +7,46 @@ import {
   Mail,
   Phone,
   ShieldCheck,
-  Earth,
 } from "lucide-react"
 import { links, company } from "@/lib/rts"
 import { CookieSettings } from "./preferences"
+
+function MarketFlags() {
+  return (
+    <span className="marketFlags">
+      <svg viewBox="0 0 190 100" role="img" aria-label="United States">
+        <rect width="190" height="100" fill="white" />
+        {Array.from({ length: 7 }, (_, i) => (
+          <rect
+            key={i}
+            y={(i * 200) / 13}
+            width="190"
+            height={100 / 13}
+            fill="#b31942"
+          />
+        ))}
+        <rect width="76" height={700 / 13} fill="#273569" />
+        {Array.from({ length: 9 }, (_, row) =>
+          Array.from({ length: row % 2 ? 5 : 6 }, (_, col) => (
+            <path
+              key={col}
+              transform={`translate(${((1 + (row % 2) + col * 2) * 76) / 12} ${((row + 1) * 70) / 13})`}
+              d="M0-3 0.7-0.9 2.9-0.9 1.1.4 1.8 2.5 0 1.2 -1.8 2.5 -1.1.4 -2.9-.9 -.7-.9Z"
+              fill="white"
+            />
+          )),
+        )}
+      </svg>
+      <svg viewBox="0 0 200 100" role="img" aria-label="Canada">
+        <rect width="200" height="100" fill="white" />
+        <path
+          fill="#ed1c2e"
+          d="M0 0H50V100H0ZM150 0H200V100H150ZM100 5 92 21 83 17 87 43 75 30 73 37 57 34 62 50 56 53 81 73 78 80 98 77 98 95H102L102 77 122 80 119 73 144 53 138 50 143 34 127 37 125 30 113 43 117 17 108 21Z"
+        />
+      </svg>
+    </span>
+  )
+}
 
 export function Registrations() {
   return (
@@ -159,7 +195,7 @@ export function Footer() {
             and transportation.
           </p>
           <div>
-            <Earth size={27} aria-hidden="true" />
+            <MarketFlags />
             <strong>Serving North America</strong>
           </div>
         </div>

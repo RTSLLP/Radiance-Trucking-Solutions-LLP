@@ -154,10 +154,10 @@ export function Pricing() {
           <Calculator />
           <h3>When the percentage applies</h3>
           <p>
-            We use the gross linehaul on the rate confirmation for completed
-            loads that RTS both sources and coordinates. Your own loads,
-            separately listed fuel surcharges, detention, layover and lumper
-            charges are excluded.
+            The percentage applies only to the linehaul rate for completed loads
+            that RTS finds and coordinates for you. Leave out loads you find
+            yourself and any extra charges listed separately on the rate
+            confirmation.
           </p>
         </div>
       </div>
@@ -171,8 +171,7 @@ export function Pricing() {
           </p>
           <p>
             For example, a {f(2000)} linehaul adds {f((2000 * percent) / 100)}{" "}
-            with {plans[plan].name}. A separate {f(300)} fuel surcharge adds
-            nothing to the fee.
+            with {plans[plan].name}.
           </p>
         </div>
         <div className="estimateForm">
@@ -284,7 +283,7 @@ export function Pricing() {
             <div>
               <p>
                 One active truck on {plans[plan].name}, with {f(2000)} of
-                eligible linehaul and {f(300)} of separate fuel surcharges.
+                eligible linehaul during the two weeks.
               </p>
               <dl>
                 <div>
@@ -296,10 +295,6 @@ export function Pricing() {
                     {percent}% of {f(2000)}
                   </dt>
                   <dd>{f((2000 * percent) / 100)}</dd>
-                </div>
-                <div>
-                  <dt>Fee on fuel surcharge</dt>
-                  <dd>{f(0)}</dd>
                 </div>
                 <div>
                   <dt>Estimated subtotal</dt>

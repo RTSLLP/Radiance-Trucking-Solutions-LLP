@@ -23,7 +23,7 @@ export function Motion() {
       { rootMargin: "0px 0px 4% 0px" },
     )
     const trip = document.querySelector<HTMLElement>(".tripGrid")
-    const windowPhoto = trip?.querySelector<HTMLElement>(".tripWindow")
+    const scene = trip?.querySelector<HTMLElement>(".tripWindow")
     const hero = document.querySelector<HTMLElement>(".hero")
     let frame = 0
     const update = () => {
@@ -42,12 +42,13 @@ export function Motion() {
           )
       }
       if (trip) {
-        const mobile = window.innerWidth <= 760 && windowPhoto
+        const mobile =
+          (window.innerWidth <= 760 || window.innerHeight <= 600) && scene
         const r = (mobile || trip).getBoundingClientRect()
         const height = window.innerHeight
         const progress = mobile
-          ? (height * 0.83 - r.top) / (0.78 * height)
-          : (height * 0.35 - r.top) / Math.max(1, r.height - height * 0.7)
+          ? (height * 0.78 - r.top) / (0.69 * height)
+          : (height * 0.31 - r.top) / Math.max(320, r.height - height * 0.93)
         if (r.top < height && r.bottom > 0)
           trip.style.setProperty(
             "--progress",

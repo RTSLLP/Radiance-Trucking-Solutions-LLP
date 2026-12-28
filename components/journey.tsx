@@ -5,9 +5,8 @@ import {
   Factory,
   ShoppingBag,
   Snowflake,
-  Truck,
 } from "lucide-react"
-import Image from "next/image"
+import { FreightTrip } from "./freight-trip"
 import Link from "next/link"
 import { Label } from "./common"
 const sectors = [
@@ -63,19 +62,7 @@ export function Journey() {
             <br />
             to the last receipt.
           </h2>
-          <div className="tripWindow">
-            <Image
-              src="/images/route.webp"
-              fill
-              alt="A truck rounding a bend on a forest highway"
-            />
-            <div className="tripPath" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-              <Truck />
-            </div>
-          </div>
+          <FreightTrip />
           <Link className="brightLink" href="/how-we-work">
             How we work <ArrowRight />
           </Link>

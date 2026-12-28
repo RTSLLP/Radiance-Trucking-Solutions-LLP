@@ -191,7 +191,7 @@ export const plans = [
   },
 ] as const
 // Market-specific price cards, without foreign exchange conversion.
-export const rates = { USD: [249, 499], CAD: [249, 499] } as const
+export const rates = { USD: [299, 549], CAD: [299, 549] } as const
 export type Market = keyof typeof rates
 export function money(n: number, currency: Market) {
   return (
