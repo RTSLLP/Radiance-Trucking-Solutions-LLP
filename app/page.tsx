@@ -1,3 +1,4 @@
+import { Journey, Freight } from "@/components/journey"
 import Hero from "@/components/hero"
 import { Label } from "@/components/common"
 import { Enquiry } from "@/components/enquiry"
@@ -86,29 +87,16 @@ export default function Home() {
         <div className="editorialPhoto">
           <Image
             fill
-            alt="A dispatcher checks trip details with a driver by phone"
-            src="/images/dispatch.webp"
+            alt="Freight prepared for collection inside a distribution warehouse"
+            src="/assets/warehouse-dock.jpg"
           />
           <div>
-            <span>01</span> Operations desk
+            <span>RTS</span> Pickup coordination
           </div>
         </div>
       </section>
-      <section className="routeBand">
-        <Image fill alt="" src="/images/route.webp" />
-        <div className="wrap">
-          <Label>How we work</Label>
-          <h2>You have the final say.</h2>
-          <p>
-            We check the lane, timing and rate against your preferences. You
-            review the details and choose the load. Once you approve it, we
-            coordinate the trip.
-          </p>
-          <Link className="btn glass" href="/how-we-work">
-            See the process <ArrowRight />
-          </Link>
-        </div>
-      </section>
+      <Freight />
+      <Journey />
       <section className="wrap section homePlans">
         <div className="sectionHead">
           <div>
@@ -148,7 +136,7 @@ export default function Home() {
               Have a question about a lane, a plan or your fleet? Leave a
               message or reach the operations desk directly.
             </p>
-            <a href="tel:+15199376622">
+            <a href={company.canadaLink}>
               <Phone />
               {company.canada}
             </a>

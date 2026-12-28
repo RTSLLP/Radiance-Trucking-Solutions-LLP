@@ -15,7 +15,7 @@ export default function Services() {
         label="Our services"
         title="Carrier services"
         copy="Build a support team around your lanes, equipment and working hours. Explore what RTS can handle on your behalf."
-        photo="dispatch"
+        photo="route"
       />
       <div className="wrap section serviceLayout">
         <aside>

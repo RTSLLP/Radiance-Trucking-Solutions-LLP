@@ -3,7 +3,7 @@ import { Mast } from "@/components/common"
 import { Pricing } from "@/components/pricing"
 export const metadata = meta(
   "Dispatch plans & pricing",
-  "Compare RTS Dispatch and RTS Operations. Estimate your monthly support costs by active truck in USD or CAD.",
+  "Compare per-truck dispatch and operations fees in USD or CAD. Estimate your monthly cost and review how biweekly payments work.",
   "/pricing",
 )
 export default function Page() {
@@ -11,8 +11,9 @@ export default function Page() {
     <>
       <Mast
         label="Plans & pricing"
-        title="Support priced per truck"
-        copy="Compare the monthly cost of dispatch and full back office coverage. Adjust the estimate to match your fleet."
+        title="Dispatch or full back office support?"
+        photo="fleet"
+        copy="Compare daily responsibilities, check exactly when a load fee applies and estimate what you’ll pay."
       />
       <Pricing />
     </>

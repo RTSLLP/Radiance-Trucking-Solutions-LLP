@@ -22,7 +22,7 @@ const questions = [
   ],
   [
     "How will I receive my invoices?",
-    "RTS sends service invoices to your billing email. Your Order Confirmation sets the currency, fees, timing and due dates. Freight payments go directly to your business or its designated payee.",
+    "We email your invoice every two weeks for biweekly payment. Your Order Confirmation sets the currency, fees, timing and due dates. Freight payments go directly to your business or its designated payee.",
   ],
   [
     "What information should I have ready?",
@@ -34,14 +34,15 @@ export default function Process() {
     <>
       <Mast
         label="How it works"
+        photo="highway"
         title="From first call to delivery"
         copy="See how our team works with your drivers, brokers and customers while you stay in control of each trip."
       />
       <div className="wrap section split process">
         <div className="stepPhoto">
           <Image
-            src="/images/highway.webp"
-            alt="A tractor-trailer on an open highway"
+            src="/assets/na-truck-3.jpg"
+            alt="A semi-trailer parked as the sun sets"
             fill
           />
         </div>

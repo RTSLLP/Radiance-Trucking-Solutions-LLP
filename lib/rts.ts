@@ -12,7 +12,12 @@ export const company = {
   name: "Radiance Trucking Solutions LLP",
   site: "https://www.radiancetrucking.com",
   email: "contactus@radiancetrucking.com",
-  canada: "+1 (519) 937-6622",
+  canada: "+1-519-937-6622",
+  canadaLink: "tel:+15199376622",
+  gstin: "06ABNFR9961K1ZB",
+  iec: "ABNFR9961K",
+  llpin: "ACZ-0433",
+  address: "338 Lester St, Waterloo, ON N2L 3W7",
   india: "+91 95186 08147",
   facebook: "https://www.facebook.com/1442139938988494",
   instagram: "https://www.instagram.com/radiancetruckingsolutions",
@@ -78,7 +83,7 @@ export const serviceList = [
     example:
       "After delivery, we match the signed proof of delivery to the rate confirmation and flag anything missing before the invoice goes out.",
     items: [
-      "Bills of lading and proof of delivery",
+      "Trip envelopes, bills of lading and signed proof of delivery",
       "Carrier packets and certificates of insurance",
       "Detention, lumper and cancellation records",
       "Invoice preparation and factoring support",
@@ -94,10 +99,10 @@ export const serviceList = [
       "Ahead of a permit expiry, we flag the renewal date and organize the supporting documents for your team to review.",
     items: [
       "Permit and insurance renewal reminders",
-      "Driver and vehicle records",
+      "Driver and vehicle records and drug test appointment scheduling",
       "Hours of service and ELD review assistance",
       "Safety files and audit preparation",
-      "US and Canadian filing and border paperwork assistance",
+      "Government filing checklists and US and Canadian border paperwork support",
     ],
   },
   {
@@ -124,7 +129,7 @@ export const serviceList = [
       "When you add a truck, we can research suitable lanes and organize follow-ups with the contacts you want to develop.",
     items: [
       "Sales outreach assistance",
-      "Broker and shipper relationship support",
+      "Existing broker and customer relationship support",
       "Prospect and CRM administration",
       "Lane expansion research",
       "Customer follow-up and performance reporting",
@@ -150,7 +155,7 @@ export const processSteps = [
   ],
   [
     "Close out the trip",
-    "We follow up on delivery paperwork and, when included in your plan, prepare billing records and track outstanding items. RTS sends its own service invoices by email.",
+    "We follow up on delivery paperwork and, when included in your plan, prepare billing records and track outstanding items. We email our service invoices every two weeks.",
   ],
 ]
 export const plans = [
@@ -159,36 +164,42 @@ export const plans = [
     slug: "dispatch",
     percent: 6,
     summary:
-      "For carriers who need dispatch coverage while managing their own back office.",
+      "For carriers who want help on the road and have someone to handle the office.",
     items: [
-      "Load search and rate negotiation",
-      "Driver and broker communication",
-      "Trip planning and appointment scheduling",
-      "Tracking, check calls and ETA updates",
-      "Rate confirmations and proof of delivery",
-      "Basic operational updates and reminders",
+      "Load research and rate negotiation",
+      "Pickup and delivery appointments",
+      "Driver check calls and broker updates",
+      "Delay tracking and revised arrival times",
+      "Original rate confirmations and proof of delivery",
+      "Daily dispatch summaries and reload planning",
     ],
   },
   {
     name: "RTS Operations",
     slug: "operations",
-    percent: 10,
+    percent: 8,
     summary:
-      "For fleets that want one team to coordinate trips, documentation and office work.",
+      "For carriers who want us to run the daily back office as well as dispatch.",
     items: [
       "Everything in RTS Dispatch",
-      "Compliance calendars and file reviews",
-      "Billing, factoring and payment follow-up",
-      "Business phone and email support",
-      "Roadside and border paperwork coordination",
-      "Business development and reporting",
+      "Trip envelopes, invoices and payment follow-up",
+      "Permit renewals and government filing support",
+      "Driver records and drug test scheduling",
+      "Border paperwork and roadside coordination",
+      "Business calls, email, reporting and growth support",
     ],
   },
-]
-// Illustrative amounts carried forward from the supplied estimator.
-// The two markets are independent. Confirm both rate cards with RTS before production.
-export const rates = { USD: [359, 599], CAD: [359, 599] } as const
+] as const
+// Market-specific price cards, without foreign exchange conversion.
+export const rates = { USD: [249, 499], CAD: [249, 499] } as const
 export type Market = keyof typeof rates
 export function money(n: number, currency: Market) {
-  return currency + " $" + n.toLocaleString("en-US")
+  return (
+    currency +
+    " $" +
+    n.toLocaleString("en-US", {
+      maximumFractionDigits: 2,
+      minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    })
+  )
 }

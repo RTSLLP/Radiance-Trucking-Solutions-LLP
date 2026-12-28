@@ -1,6 +1,7 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { Highway } from "./highway"
 import { company } from "@/lib/rts"
 
 export function Label({ children }: { children: React.ReactNode }) {
@@ -20,11 +21,24 @@ export function Mast({
   label: string
   title: string
   copy: string
-  photo?: "route" | "dispatch" | "highway"
+  photo?: "route" | "dispatch" | "highway" | "fleet"
 }) {
   return (
     <section className={"mast " + photo}>
-      <Image fill src={"/images/" + photo + ".webp"} priority alt="" />
+      {photo === "highway" ? (
+        <Highway />
+      ) : (
+        <Image
+          fill
+          src={
+            photo === "fleet"
+              ? "/assets/na-truck-1.jpg"
+              : "/images/" + photo + ".webp"
+          }
+          priority
+          alt=""
+        />
+      )}
       <div className="wrap">
         <Label>{label}</Label>
         <h1>{title}</h1>
@@ -46,7 +60,7 @@ export function ContactBar() {
           <Link href="/contact" className="btn red">
             Get a dispatcher <ArrowUpRight />
           </Link>
-          <a className="brightLink" href="tel:+15199376622">
+          <a className="brightLink" href={company.canadaLink}>
             {company.canada} <ArrowRight />
           </a>
         </div>

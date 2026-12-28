@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { company, plans } from "@/lib/rts"
 import { meta } from "@/lib/metadata"
 import { Enquiry } from "@/components/enquiry"
@@ -39,8 +40,11 @@ export default async function Contact({
             discuss the service and pricing that fit your fleet.
           </p>
           <div className="direct">
-            <h2>Speak with our team</h2>
-            <a href="tel:+15199376622">
+            <h2>
+              <Image src="/brand/emblem.webp" alt="" width={77} height={54} />
+              Speak with our team
+            </h2>
+            <a href={company.canadaLink}>
               <Phone />
               <span>
                 <small>Canada</small>
@@ -50,7 +54,7 @@ export default async function Contact({
             <a href="tel:+919518608147">
               <Phone />
               <span>
-                <small>India operations</small>
+                <small>India</small>
                 {company.india}
               </span>
             </a>
@@ -64,8 +68,8 @@ export default async function Contact({
             <div>
               <MapPin />
               <span>
-                <small>Canada mailing address</small>338 Lester St, Waterloo, ON
-                N2L 3W7
+                <small>Mailing Address</small>
+                {company.address}
               </span>
             </div>
           </div>

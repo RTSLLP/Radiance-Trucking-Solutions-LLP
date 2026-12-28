@@ -1,6 +1,9 @@
 import type { Metadata } from "next"
 import { Manrope, Inter } from "next/font/google"
 import "./globals.css"
+import "./brand.css"
+import { PreferencesProvider } from "@/components/preferences"
+import { Motion } from "@/components/motion"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { company } from "@/lib/rts"
@@ -39,9 +42,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <a href="#content" className="skip">
           Skip to content
         </a>
-        <Header />
-        <main id="content">{children}</main>
-        <Footer />
+        <PreferencesProvider>
+          <Header />
+          <main id="content">{children}</main>
+          <Footer />
+          <Motion />
+        </PreferencesProvider>
       </body>
     </html>
   )

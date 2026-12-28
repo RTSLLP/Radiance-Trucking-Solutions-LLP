@@ -1,8 +1,88 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Instagram, Facebook, Mail, Phone } from "lucide-react"
+import {
+  Building2,
+  Globe2,
+  FileCheck2,
+  Mail,
+  Phone,
+  ShieldCheck,
+  Earth,
+} from "lucide-react"
 import { links, company } from "@/lib/rts"
+import { CookieSettings } from "./preferences"
 
+export function Registrations() {
+  return (
+    <div className="credentials" aria-label="Company registrations">
+      {(
+        [
+          [Building2, "LLP registration", company.llpin],
+          [FileCheck2, "GSTIN", company.gstin],
+          [Globe2, "Import Export Code (IEC)", company.iec],
+        ] as const
+      ).map(([Icon, title, number]) => (
+        <div key={String(title)}>
+          <i aria-hidden="true">
+            <Icon size={23} />
+          </i>
+          <div>
+            <span>{String(title)}</span>
+            <strong>{String(number)}</strong>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+export function Social() {
+  return (
+    <div className="social">
+      <a
+        aria-label="RTS on Instagram"
+        href={company.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          aria-hidden="true"
+        >
+          <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="5.7" />
+          <circle cx="12" cy="12" r="4.65" />
+          <circle
+            fill="currentColor"
+            stroke="none"
+            cx="17.8"
+            cy="6.35"
+            r="1.32"
+          />
+        </svg>
+      </a>
+      <a
+        aria-label="RTS on Facebook"
+        href={company.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M14 23V13.2h3.3l.5-3.8H14V7c0-1.1.3-1.9 1.95-1.9H18V1.6c-.4-.06-1.64-.16-3.1-.16-3.1 0-5.2 1.89-5.2 5.34V9.4H6.4v3.8h3.3V23H14Z" />
+        </svg>
+      </a>
+    </div>
+  )
+}
 export function Footer() {
   return (
     <footer className="foot">
@@ -12,8 +92,8 @@ export function Footer() {
             <Link href="/" aria-label="RTS home">
               <Image
                 src="/assets/branding/rts-mark-white-red.png"
-                width={112}
-                height={32}
+                width={120}
+                height={34}
                 alt="RTS"
               />
             </Link>
@@ -21,14 +101,7 @@ export function Footer() {
               Dispatch and back office support for owner-operators and fleets
               across the United States and Canada.
             </p>
-            <div className="social">
-              <a aria-label="RTS on Instagram" href={company.instagram}>
-                <Instagram size={19} />
-              </a>
-              <a aria-label="RTS on Facebook" href={company.facebook}>
-                <Facebook size={19} />
-              </a>
-            </div>
+            <Social />
           </div>
           <nav aria-label="Footer navigation">
             <h3>Company</h3>
@@ -49,33 +122,46 @@ export function Footer() {
           </nav>
           <div>
             <h3>Operations desk</h3>
-            <a href="tel:+15199376622">
+            <a href={company.canadaLink}>
               <Phone />
-              {company.canada}
+              Canada &nbsp;{company.canada}
             </a>
             <a href="tel:+919518608147">
               <Phone />
-              {company.india}
+              India &nbsp;{company.india}
             </a>
             <a href={"mailto:" + company.email}>
               <Mail />
               {company.email}
             </a>
             <p>
-              Canada mailing address
+              Mailing Address
               <br />
-              338 Lester St, Waterloo, ON N2L 3W7
+              {company.address}
             </p>
           </div>
         </div>
+        <Registrations />
         <div className="footnote">
+          <div>
+            <ShieldCheck size={28} aria-hidden="true" />
+            <strong>
+              Carrier-authorized
+              <br /> &amp; independent
+            </strong>
+          </div>
           <p>
-            Radiance Trucking Solutions LLP provides operational and
-            administrative support under the carrier’s authorization. Carriers
-            accept freight directly and retain responsibility for transport,
-            safety and compliance.
+            Radiance Trucking Solutions LLP provides dispatch and administrative
+            support under each carrier’s written authorization. We do not act as
+            a freight broker or motor carrier, accept loads in our own name or
+            allocate freight between carriers. Each carrier chooses its loads,
+            contracts directly and retains responsibility for safety, compliance
+            and transportation.
           </p>
-          <p>LLPIN ACZ-0433 &nbsp; · &nbsp; UDYAM-HR-11-0071744</p>
+          <div>
+            <Earth size={27} aria-hidden="true" />
+            <strong>Serving North America</strong>
+          </div>
         </div>
         <div className="footline">
           <span>
@@ -83,7 +169,8 @@ export function Footer() {
           </span>
           <div>
             <Link href="/terms">Terms of service</Link>
-            <Link href="/privacy">Privacy notice</Link>
+            <Link href="/privacy">Privacy policy</Link>
+            <CookieSettings />
           </div>
         </div>
       </div>

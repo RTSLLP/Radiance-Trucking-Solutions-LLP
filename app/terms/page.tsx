@@ -25,7 +25,7 @@ const sections = [
   ],
   [
     "Fees and currency",
-    "Fees, billing cycle, active truck basis, currency and any Load Sourcing & Coordination Fee are controlled by the accepted Order Confirmation. U.S. clients are quoted and billed in USD; Canadian clients are quoted and billed in CAD. The load fee applies only to loads sourced and coordinated by RTS. Loads the carrier sources independently are excluded.",
+    "Fees, billing cycle, active truck basis, currency and any Load Sourcing & Coordination Fee are controlled by the accepted Order Confirmation. Our standard plans spread 12 monthly base fees across 26 biweekly payments, plus applicable load fees. We email invoices every two weeks. U.S. clients are quoted and billed in USD and Canadian clients in CAD. The load fee applies only to loads sourced and coordinated by RTS. Loads the carrier sources independently are excluded.",
   ],
   [
     "Data and confidentiality",

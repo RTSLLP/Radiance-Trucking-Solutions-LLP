@@ -1,5 +1,6 @@
 "use client"
 import Link from "next/link"
+import Image from "next/image"
 import { useRef, useState, type FormEvent } from "react"
 import {
   ArrowLeft,
@@ -189,6 +190,14 @@ export function Enquiry({ compact = false, request = "", fleet = 0 }: Props) {
     >
       {sent ? (
         <div className="success" role="status">
+          <div className="confirmationCover">
+            <Image
+              src="/brand/cover.webp"
+              alt="Radiance Trucking Solutions LLP"
+              width={1940}
+              height={776}
+            />
+          </div>
           <CircleCheck />
           <h2>Enquiry sent.</h2>
           <p>
@@ -356,7 +365,7 @@ export function Enquiry({ compact = false, request = "", fleet = 0 }: Props) {
               <p className="hint">
                 RTS will use these details to respond. Please leave out
                 financial details, driver documents and passwords.{" "}
-                <Link href="/privacy">Privacy notice</Link>
+                <Link href="/privacy">Privacy policy</Link>
               </p>
             </>
           )}
