@@ -1,106 +1,162 @@
-import { Stats } from "@/components/stats"
+import { PageInfo } from "@/components/page-info"
 import Image from "next/image"
-
-export default function AboutPage() {
+import Link from "next/link"
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Radio,
+  Files,
+  ShieldCheck,
+} from "lucide-react"
+import { ContactBar, Label } from "@/components/common"
+import { meta } from "@/lib/metadata"
+export const metadata = meta("/about")
+const desk = [
+  {
+    Icon: Radio,
+    title: "Dispatch",
+    copy: "We check lanes, rates and pickup windows against your schedule, then bring you the details you need to make a decision.",
+  },
+  {
+    Icon: Files,
+    title: "Back office",
+    copy: "We match signed delivery records with the rate confirmation, check receipts and keep outstanding invoices on the follow-up list.",
+  },
+  {
+    Icon: ShieldCheck,
+    title: "Compliance support",
+    copy: "We keep a calendar of renewals and appointments, assemble the paperwork and flag anything that needs your approval.",
+  },
+]
+const marks = [
+  ["Horizontal logo", "shiny", "horizontal-logo-shiny"],
+  ["Vertical logo", "vertical", "vertical-logo"],
+  ["RTS wordmark", "navigation", "RTS_NAVIGATION_LOGO"],
+  ["Logo variations", "logos", "logo-sheet"],
+  ["Brand guidelines", "standards", "brand-sheet"],
+  ["Cover artwork", "cover", "cover-image"],
+]
+export default function About() {
   return (
-    <main className="min-h-screen">
-      {/* Premium Hero Section */}
-      <section className="bg-[#0a1628] py-24 md:py-32 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-40">
+    <>
+      <PageInfo path="/about" />
+      <section className="aboutHero">
+        <div className="wrap">
+          <div>
+            <Label>About RTS</Label>
+            <h1>
+              The people behind <em>your next mile.</em>
+            </h1>
+            <p>
+              Radiance Trucking Solutions LLP gives owner-operators and fleets
+              one place to turn for dispatch, paperwork and day-to-day
+              coordination across the US and Canada.
+            </p>
+            <Link className="btn red" href="/contact">
+              Meet your dispatcher <ArrowUpRight />
+            </Link>
+          </div>
+          <div className="aboutPortrait">
+            <Image
+              src="/images/dispatch.webp"
+              alt="A dispatcher at work with a headset and route screens"
+              priority
+              fill
+            />
+          </div>
+        </div>
+      </section>
+      <section className="wrap section split about">
+        <div className="aboutPhoto">
           <Image
-            src="https://img.freepik.com/premium-photo/big-rig-semi-truck-cargo-highway-road_140916-53825.jpg?semt=ais_hybrid&w=740&q=80"
-            alt="Premium truck on highway"
-            fill
-            className="object-cover"
-            priority
+            src="/brand/master.webp"
+            width={700}
+            height={700}
+            alt="Radiance Trucking Solutions LLP — Your partner behind every mile"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0a1628] via-[#0a1628]/80 to-[#0a1628]" />
         </div>
-        
-        <div className="max-w-7xl mx-auto px-4 relative z-10 text-center">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="w-10 h-[2px] bg-[#e31837]" />
-            <p className="text-[#e31837] text-xs font-black tracking-[0.3em] uppercase">The RTS Story</p>
-            <div className="w-10 h-[2px] bg-[#e31837]" />
-          </div>
-          <h1 className="text-5xl md:text-7xl font-black text-white uppercase mb-8 tracking-tight">
-            DRIVING THE FUTURE OF <br />
-            <span className="text-[#e31837]">LOGISTICS EXCELLENCE</span>
-          </h1>
-          <p className="text-gray-300 max-w-2xl mx-auto text-lg md:text-xl font-medium leading-relaxed">
-            Radiance Trucking Solutions LLP (RTS) is more than a dispatch service. We are your strategic partner in the high-stakes world of North American logistics.
+        <div className="aboutStory">
+          <Label>Why we do this work</Label>
+          <h2>A late pickup rarely ends with one phone call.</h2>
+          <p>
+            The receiver needs a new arrival time. The broker wants an update.
+            Someone has to record when the truck checked in, keep the signed
+            paperwork and follow up on detention.
           </p>
-        </div>
-      </section>
-
-      {/* Corporate Identity Section */}
-      <section className="py-24 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-20 items-center">
-            <div className="relative">
-              <div className="absolute -top-10 -left-10 w-32 h-32 bg-[#e31837]/5 rounded-full blur-3xl" />
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-[2px] bg-[#e31837]" />
-                <p className="text-[#e31837] text-xs font-black tracking-[0.2em] uppercase">Who We Are</p>
-              </div>
-              <h2 className="text-4xl md:text-5xl font-black text-[#0a1628] mb-8 tracking-tight uppercase leading-tight">
-                EXPERIENCED DISPATCH SUPPORT FOR <br />
-                <span className="text-[#e31837]">OWNER-OPERATORS</span>
-              </h2>
-              <p className="text-gray-600 mb-6 text-lg leading-relaxed font-medium">
-                RTS was founded by dispatch professionals who know the pressure owner-operators and small fleets face every day: rising operating costs, broker complexity, and increasing regulatory overhead. Our focus is practical support that helps carriers make better decisions and protect their margins.
-              </p>
-              <p className="text-gray-600 mb-10 text-lg leading-relaxed font-medium">
-                North America still relies on trucking for the majority of freight movement, and that means predictable loads, clear paperwork, and reliable communication are more important than ever. We help partners keep trucks moving with documented broker agreements, lane-aware load selection, and compliance guidance built around real industry needs.
-              </p>
-              
-              <div className="grid grid-cols-2 gap-8 py-8 border-t border-gray-100">
-                <div>
-                  <h4 className="text-[#0a1628] font-black text-lg mb-2 uppercase">OPERATING SMARTER</h4>
-                  <p className="text-gray-500 text-sm font-medium">Market-aware load planning that reduces empty miles and improves run consistency.</p>
-                </div>
-                <div>
-                  <h4 className="text-[#0a1628] font-black text-lg mb-2 uppercase">DOCUMENTED SUPPORT</h4>
-                  <p className="text-gray-500 text-sm font-medium">Clear broker paperwork, compliance checks, and communication so you stay in control.</p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="relative">
-              <div className="relative h-[500px] md:h-[600px] rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.15)]">
-                <Image
-                  src="https://img.freepik.com/premium-photo/big-rig-semi-truck-cargo-highway-road_140916-53825.jpg?semt=ais_hybrid&w=740&q=80"
-                  alt="Premium Trucking"
-                  fill
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a1628]/40 to-transparent" />
-              </div>
-              {/* Floating Badge */}
-              <div className="absolute -bottom-8 -left-8 bg-[#e31837] text-white p-6 rounded-xl shadow-2xl hidden md:block">
-                <p className="text-3xl font-black">CARRIER</p>
-                <p className="text-[10px] font-black tracking-[0.2em] uppercase opacity-80">FOCUSED SUPPORT</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Stats />
-
-      {/* Visionary Section */}
-      <section className="py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <div className="flex flex-col items-center mb-12">
-            <p className="text-[#e31837] text-xs font-black tracking-[0.3em] uppercase mb-4">Our Vision</p>
-            <h2 className="text-4xl font-black text-[#0a1628] tracking-tight uppercase">BEYOND THE HORIZON</h2>
-            <div className="w-16 h-1 bg-[#e31837] mt-6" />
-          </div>
-          <p className="text-gray-600 max-w-3xl mx-auto leading-relaxed text-xl font-medium italic">
-            "To build a dependable dispatch service recognized for clear communication, consistent support, and practical carrier-first solutions."
+          <p>
+            For an owner-operator, all of that can land on the same person who
+            just spent the day driving. That’s where our team comes in.
           </p>
+          <p>
+            You tell us how you run, who to contact and which decisions need
+            your approval. We make the calls, keep a written record and flag
+            what still needs your attention.
+          </p>
+          <Link className="textlink" href="/how-we-work">
+            Follow a trip with RTS <ArrowRight />
+          </Link>
         </div>
       </section>
-    </main>
+      <section className="tinted">
+        <div className="wrap section">
+          <Label>Our operations desk</Label>
+          <h2>Who handles what?</h2>
+          <div className="who">
+            {desk.map(({ Icon, title, copy }) => (
+              <div key={title}>
+                <Icon aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </div>
+            ))}
+          </div>
+          <Link className="textlink" href="/services">
+            Explore all seven services <ArrowRight />
+          </Link>
+        </div>
+      </section>
+      <section className="wrap section aboutRole">
+        <div>
+          <Label>Your authority</Label>
+          <h2>The load decision stays with you.</h2>
+        </div>
+        <div>
+          <p>
+            We work under your written authorization. You choose your lanes,
+            accept freight directly and decide who can speak on your behalf. We
+            give you the original rate confirmation so you can see exactly what
+            was agreed.
+          </p>
+          <p>
+            Freight payments go to your business or your designated payee. We
+            invoice you separately for the work we do.
+          </p>
+          <Link className="textlink" href="/terms">
+            Read the terms overview <ArrowRight />
+          </Link>
+        </div>
+      </section>
+      <div className="wrap brandCollection">
+        <details>
+          <summary>RTS logos and brand materials</summary>
+          <div className="brandGallery">
+            {marks.map(([title, short, filename]) => (
+              <a
+                href={"/assets/branding/" + filename + ".png"}
+                target="_blank"
+                rel="noopener noreferrer"
+                key={title}
+              >
+                <div>
+                  <Image alt="" fill src={"/brand/" + short + ".webp"} />
+                </div>
+                {title} <ArrowUpRight />
+              </a>
+            ))}
+          </div>
+        </details>
+      </div>
+      <ContactBar />
+    </>
   )
 }

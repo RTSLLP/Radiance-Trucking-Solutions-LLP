@@ -1,48 +1,158 @@
-import Image from "next/image"
-import { Hero } from "@/components/hero"
-import { Services } from "@/components/services"
-import { Stats } from "@/components/stats"
-import { WhyChooseUs } from "@/components/why-choose-us"
-import { Contact } from "@/components/contact"
+import { PageInfo } from "@/components/page-info"
+import { Journey, Freight } from "@/components/journey"
+import Hero from "@/components/hero"
+import { Label } from "@/components/common"
+import { Enquiry } from "@/components/enquiry"
+import {
+  Headset,
+  Route,
+  Folders,
+  ShieldCheck,
+  FileCheck2,
+  MapPin,
+  ArrowUpRight,
+  ArrowRight,
+  Phone,
+  Mail,
+  Check,
+} from "lucide-react"
+import { company, serviceList, plans } from "@/lib/rts"
+import { TripEnvelope } from "@/components/trip-envelope"
+import Link from "next/link"
 
+const values = [
+  {
+    icon: Headset,
+    title: "24/7 operations desk",
+    description: "Support across time zones",
+  },
+  {
+    icon: ShieldCheck,
+    title: "No forced dispatch",
+    description: "You decide which loads to take",
+  },
+  {
+    icon: FileCheck2,
+    title: "Transparent rates",
+    description: "Original rate confirmations",
+  },
+  {
+    icon: MapPin,
+    title: "US & Canada",
+    description: "Domestic and cross-border lanes",
+  },
+]
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <>
+      <PageInfo path="/" />
       <Hero />
-      <Services />
-      <Stats />
-      <section className="py-20 md:py-28 bg-[#071633] text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
-            <div className="max-w-2xl">
-              <p className="text-[#e31837] text-xs font-black tracking-[0.3em] uppercase mb-4">
-                Cockpit Clarity
-              </p>
-              <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight leading-tight">
-                COCKPIT CLARITY
-                <br />
-                FOR SMARTER ROUTES
-              </h2>
-              <p className="mt-6 text-gray-300 text-lg leading-relaxed max-w-xl">
-                A driver-focused view designed to make load details, route timing, and broker communication easier to scan at a glance. This layout keeps your attention on what matters most: staying loaded, compliant, and moving safely.
-              </p>
+      <section aria-label="Our commitments" className="trust">
+        <div className="wrap trustGrid">
+          {values.map((v) => (
+            <div className="benefit" key={v.title}>
+              <v.icon aria-hidden="true" />
+              <div>
+                <h2>{v.title}</h2>
+                <p>{v.description}</p>
+              </div>
             </div>
-
-            <div className="relative h-[280px] md:h-[420px] rounded-3xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
-              <Image
-                src="https://www.freightliner.com/media/k44lazch/digital-dash-outward-view.png?width=1160&height=620&format=webp"
-                alt="Freightliner digital dash and outward view"
-                fill
-                className="object-cover object-center"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-tr from-[#071633]/55 via-transparent to-transparent" />
-            </div>
-          </div>
+          ))}
         </div>
       </section>
-      <WhyChooseUs />
-      <Contact />
-    </main>
+      <section className="wrap section split feature">
+        <div>
+          <Label>Carrier services</Label>
+          <h2>
+            The work behind
+            <br />
+            each delivery.
+          </h2>
+          <p className="lead">
+            Choose the tasks you want to hand over, from finding your next load
+            to following up on the last invoice.
+          </p>
+          <div className="serviceLinks">
+            {[1, 0, 3, 4].map((i) => {
+              const s = serviceList[i]
+              return (
+                <Link key={s.id} href={"/services#" + s.id}>
+                  <s.icon />
+                  {s.title}
+                  <ArrowUpRight />
+                </Link>
+              )
+            })}
+          </div>
+          <Link className="textlink" href="/services">
+            View all seven services <ArrowRight />
+          </Link>
+        </div>
+        <TripEnvelope />
+      </section>
+      <Freight />
+      <Journey />
+      <section className="wrap section homePlans">
+        <div className="sectionHead">
+          <div>
+            <Label>Service plans</Label>
+            <h2>Choose your level of support.</h2>
+          </div>
+          <Link className="textlink" href="/pricing">
+            See pricing <ArrowRight />
+          </Link>
+        </div>
+        <div className="twocol">
+          {plans.map((p) => (
+            <article key={p.slug} className={"choice " + p.slug}>
+              <h3>
+                {p.name}
+                {p.slug === "dispatch" ? (
+                  <Route aria-hidden />
+                ) : (
+                  <Folders aria-hidden />
+                )}
+              </h3>
+              <p>{p.summary}</p>
+              <ul className="checklist">
+                {p.items.slice(0, 3).map((t) => (
+                  <li key={t}>
+                    <Check />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <Link href={"/pricing#" + p.slug} className="textlink">
+                View plan <ArrowUpRight />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="contact" className="quick">
+        <div className="wrap split section">
+          <div>
+            <Label>Contact us</Label>
+            <h2>Talk to our team.</h2>
+            <p className="lead">
+              Have a question about a lane, a plan or your fleet? Leave a
+              message or reach the operations desk directly.
+            </p>
+            <a href={company.canadaLink}>
+              <Phone />
+              {company.canada}
+            </a>
+            <a href={"mailto:" + company.email}>
+              <Mail />
+              {company.email}
+            </a>
+            <Link className="textlink" href="/contact">
+              Request a dispatcher <ArrowUpRight />
+            </Link>
+          </div>
+          <Enquiry compact />
+        </div>
+      </section>
+    </>
   )
 }

@@ -1,112 +1,140 @@
 "use client"
 
 import Link from "next/link"
-import { useState } from "react"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
-import { Logo } from "./logo"
-
-const navLinks = [
-  { name: "HOME", href: "/" },
-  { name: "SERVICES", href: "/services#dispatch" },
-  { name: "ABOUT US", href: "/about" },
-  { name: "HOW WE WORK", href: "/how-we-work" },
-  { name: "CONTACT", href: "/contact" },
-]
+import { useState, useEffect, useRef } from "react"
+import { Menu, X, ChevronDown, ArrowUpRight, ArrowRight } from "lucide-react"
+import { links, serviceList } from "@/lib/rts"
 
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const pathname = usePathname()
-  const isLinkActive = (href: string) => pathname === href.split("#")[0]
-
+  const path = usePathname()
+  const [mobile, setMobile] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const header = useRef<HTMLElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const dropdown = useRef<HTMLButtonElement>(null)
+  function close() {
+    setMobile(false)
+    setExpanded(false)
+  }
+  useEffect(() => {
+    function outside(e: PointerEvent) {
+      if (!header.current?.contains(e.target as Node)) close()
+    }
+    function esc(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        if (expanded) {
+          setExpanded(false)
+          dropdown.current?.focus()
+        } else if (mobile) {
+          close()
+          toggle.current?.focus()
+        }
+      }
+    }
+    function resize() {
+      if (window.innerWidth > 940) setMobile(false)
+    }
+    document.addEventListener("pointerdown", outside)
+    document.addEventListener("keydown", esc)
+    window.addEventListener("resize", resize)
+    return () => {
+      document.removeEventListener("pointerdown", outside)
+      document.removeEventListener("keydown", esc)
+      window.removeEventListener("resize", resize)
+    }
+  }, [expanded, mobile])
   return (
-    <header className="bg-white shadow-sm sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 lg:px-8">
-        <div className="flex items-center justify-between h-[115px]">
-          {/* Logo Section */}
-          <Link href="/" className="flex-shrink-0 flex items-center">
-            <Logo />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
-            {navLinks.map((link) => {
-              const isActive = isLinkActive(link.href)
-              
-              return (
-                <div key={link.name} className="relative py-6">
-                  <Link
-                    href={link.href}
-                    className={`text-sm font-bold uppercase tracking-wide transition-colors whitespace-nowrap ${
-                      isActive 
-                        ? "text-[#e31837]" 
-                        : "text-[#0a1628] hover:text-[#e31837]"
-                    }`}
-                  >
-                    {link.name}
-                  </Link>
-                  {/* Red underline for active link */}
-                  {isActive && (
-                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#e31837] rounded-t"></div>
-                  )}
-                </div>
-              )
-            })}
-          </nav>
-
-          {/* CTA Button */}
-          <div className="hidden lg:flex items-center flex-shrink-0">
-            <Link
-              href="/contact"
-              className="bg-[#e31837] hover:bg-[#c41430] text-white px-6 py-3 font-bold text-sm uppercase transition-colors whitespace-nowrap"
+    <header
+      className="topbar"
+      ref={header}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget))
+          close()
+      }}
+    >
+      <div className="wrap bar">
+        <Link
+          className="brand"
+          href="/"
+          onClick={close}
+          aria-label="Radiance Trucking Solutions home"
+        >
+          <Image
+            src="/assets/branding/rts-mark-white-red.png"
+            width={362}
+            height={104}
+            alt="RTS"
+            priority
+          />
+        </Link>
+        <nav
+          aria-label="Main"
+          id="primary"
+          className={mobile ? "nav open" : "nav"}
+        >
+          {links.map(([name, url]) => (
+            <div
+              className={"navItem" + (url === path ? " current" : "")}
+              key={url}
             >
-              GET A DISPATCHER
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
+              <Link
+                onClick={close}
+                aria-current={path === url ? "page" : undefined}
+                href={url}
+              >
+                {name}
+              </Link>
+              {url === "/services" && (
+                <>
+                  <button
+                    ref={dropdown}
+                    aria-label="Browse service categories"
+                    aria-controls="serviceMenu"
+                    aria-expanded={expanded}
+                    onClick={() => setExpanded(!expanded)}
+                  >
+                    <ChevronDown size={15} />
+                  </button>
+                  <div hidden={!expanded} className="drop" id="serviceMenu">
+                    {serviceList.map((s) => (
+                      <Link
+                        key={s.id}
+                        onClick={close}
+                        href={"/services#" + s.id}
+                      >
+                        <s.icon size={18} />
+                        {s.title}
+                      </Link>
+                    ))}
+                    <Link href="/services" onClick={close}>
+                      All services <ArrowRight size={17} />
+                    </Link>
+                  </div>
+                </>
+              )}
+            </div>
+          ))}
+        </nav>
+        <div className="barActions">
+          <Link onClick={close} className="btn red small" href="/contact">
+            Contact us <ArrowUpRight size={18} />
+          </Link>
           <button
-            className="lg:hidden p-2"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
+            ref={toggle}
+            className="menu"
+            onClick={() => {
+              setMobile(!mobile)
+              setExpanded(false)
+            }}
+            aria-label="Toggle navigation"
+            aria-expanded={mobile}
+            aria-controls="primary"
           >
-            {mobileMenuOpen ? (
-              <X className="w-6 h-6 text-[#0a1628]" />
-            ) : (
-              <Menu className="w-6 h-6 text-[#0a1628]" />
-            )}
+            {mobile ? <X /> : <Menu />}
           </button>
         </div>
-
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <nav className="lg:hidden mt-4 pb-4 border-t border-gray-100 pt-4">
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => {
-                const isActive = isLinkActive(link.href)
-                return (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    className={`text-sm font-bold uppercase ${
-                      isActive ? "text-[#e31837]" : "text-[#0a1628]"
-                    }`}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {link.name}
-                  </Link>
-                )
-              })}
-              <Link
-                href="/contact"
-                className="bg-[#e31837] text-white px-5 py-2.5 rounded text-sm font-bold uppercase text-center mt-2"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                GET A DISPATCHER
-              </Link>
-            </div>
-          </nav>
-        )}
       </div>
     </header>
   )

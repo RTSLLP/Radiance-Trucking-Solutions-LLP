@@ -1,0 +1,137 @@
+/* The entire trip scrubs in both directions using the scroll fraction from Motion. */
+.tripWindow {
+  --p: var(--progress, 0);
+  --load: clamp(0, (var(--p) - 0.01) / 0.125, 1);
+  --set-down: clamp(0, (var(--p) - 0.135) / 0.02, 1);
+  --withdraw: clamp(0, (var(--p) - 0.155) / 0.105, 1);
+  --close: clamp(0, (var(--p) - 0.205) / 0.055, 1);
+  --leave: clamp(0, (var(--p) - 0.265) / 0.115, 1);
+  --drive: clamp(0, (var(--p) - 0.265) / 0.47, 1);
+  --arrive: clamp(0, (var(--p) - 0.62) / 0.115, 1);
+  --open: clamp(0, (var(--p) - 0.735) / 0.055, 1);
+  --collect: clamp(0, (var(--p) - 0.74) / 0.1, 1);
+  --raise: clamp(0, (var(--p) - 0.84) / 0.02, 1);
+  --unload: clamp(0, (var(--p) - 0.86) / 0.115, 1);
+  --done: clamp(0, (var(--p) - 0.96) / 0.04, 1);
+  --away: calc(var(--leave) - var(--arrive));
+  --truck-x: calc(-142px * var(--away));
+  --dock-x: calc(-435px * var(--away));
+  --lift-x: calc(
+    130px + var(--dock-x) + 209px *
+      (var(--load) - var(--withdraw) + var(--collect) - var(--unload))
+  );
+  --rise: calc(7px * (var(--set-down) - var(--raise) + var(--done) - 1));
+  overflow: hidden;
+  background: #112644;
+  margin-top: 32px;
+  border: 1px solid #ffffff2e;
+  border-radius: 14px;
+  box-shadow: 0 12px 35px #0002;
+}
+.tripWindow svg {
+  width: 100%;
+  height: auto;
+}
+.skyline {
+  transform: translateX(calc(-615px * var(--drive)));
+}
+.viaduct {
+  transform: translateX(calc(-1250px * var(--drive)));
+}
+.laneMarks {
+  transform: translateX(calc(-1450px * var(--drive)));
+}
+.tripDock {
+  transform: translateX(var(--dock-x));
+}
+.shipperSign {
+  opacity: calc(1 - var(--drive));
+}
+.receiverSign {
+  opacity: var(--drive);
+}
+.freightRig {
+  transform: translateX(var(--truck-x));
+}
+.rollingTire {
+  transform: rotate(calc(9turn * var(--drive)));
+}
+.loadedBay {
+  transform: scaleY(calc(var(--close) - var(--open)));
+  transform-origin: 325px 147px;
+}
+.palletLoad {
+  transform: translate(
+    calc(130px + 209px * (var(--load) - var(--unload)) + var(--truck-x)),
+    calc(181px + var(--rise))
+  );
+  opacity: clamp(0, 1 - 1.35 * (var(--close) - var(--open)), 1);
+}
+.palletLift {
+  transform: translateX(var(--lift-x));
+}
+.forks {
+  transform: translateY(var(--rise));
+}
+.proofTick {
+  opacity: var(--done);
+  transform: translateY(calc((1 - var(--done)) * 10px));
+}
+.tripPath {
+  padding: 14px 5% 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 650;
+  font-size: clamp(11px, 1vw, 15px);
+  color: #f3f7ff;
+  line-height: 1.4;
+  position: relative;
+}
+.tripPath:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: linear-gradient(90deg, #d9112e, #ff495b);
+  height: 3px;
+  width: calc(100% * var(--p));
+}
+.tripPath span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tripPath span:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7890b0;
+}
+.tripPath span:first-child:before {
+  background: #ff4857;
+}
+.tripPath span:nth-child(2):before {
+  background: color-mix(in srgb, #ff4857 calc(100% * var(--leave)), #7890b0);
+}
+.tripPath span:last-child:before {
+  background: color-mix(in srgb, #6de3c3 calc(100% * var(--done)), #7890b0);
+}
+@media (max-width: 760px) {
+  .tripWindow {
+    width: 100%;
+    max-width: 575px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tripWindow {
+    --p: 0.5;
+  }
+  .tripPath:before {
+    display: none;
+  }
+  .tripPath span:before {
+    display: none;
+  }
+}
