@@ -1,14 +1,11 @@
+import { PageInfo } from "@/components/page-info"
 import Image from "next/image"
 import { company, plans } from "@/lib/rts"
 import { meta } from "@/lib/metadata"
 import { Enquiry } from "@/components/enquiry"
 import { Label } from "@/components/common"
 import { Phone, Mail, MapPin } from "lucide-react"
-export const metadata = meta(
-  "Get a dispatcher",
-  "Tell RTS about your fleet, equipment and operating lanes, or reach our US and Canada dispatch support team by phone or email.",
-  "/contact",
-)
+export const metadata = meta("/contact")
 type Query = Promise<Record<string, string | string[] | undefined>>
 export default async function Contact({
   searchParams,
@@ -31,6 +28,7 @@ export default async function Contact({
     : ""
   return (
     <section className="contactPage">
+      <PageInfo path="/contact" />
       <div className="wrap section contactLayout">
         <div className="contactIntro">
           <Label>Contact RTS</Label>

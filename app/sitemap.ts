@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next"
-import { company, links } from "@/lib/rts"
+import { publicPaths, pageUrl } from "@/lib/metadata"
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [...links.map((x) => x[1]), "/contact", "/terms", "/privacy"].map(
-    (path) => ({ url: company.site + path }),
-  )
+  return publicPaths.map((path) => ({ url: pageUrl(path) }))
 }

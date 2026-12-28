@@ -109,7 +109,7 @@ svg {
   margin-inline: auto;
 }
 .section {
-  padding-block: clamp(74px, 7.4vw, 124px);
+  padding-block: clamp(56px, 5.3vw, 86px);
 }
 .split,
 .twocol {
@@ -323,61 +323,23 @@ svg {
 }
 
 /* Full-width photography */
-.hero,
-.routeBand,
-.mast {
+.hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background: var(--night);
   color: white;
 }
-.hero > img,
-.routeBand > img,
-.mast > img,
-.editorialPhoto img,
-.stepPhoto img {
-  object-fit: cover;
-  object-position: 55% 50%;
-  z-index: -2;
-}
-.hero.dispatch > img,
-.mast.dispatch > img {
-  object-position: 65% center;
-}
-.hero:before,
-.routeBand:before,
-.mast:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(3, 13, 32, 0.88) 0%,
-      rgba(5, 16, 36, 0.7) 27%,
-      rgba(6, 16, 31, 0.34) 50%,
-      rgba(7, 19, 33, 0.04) 72%
-    ),
-    linear-gradient(to top, rgba(2, 11, 26, 0.78), transparent 28%);
-}
 .heroWrap {
-  min-height: clamp(574px, 45vw, 804px);
   position: relative;
   display: flex;
   align-items: center;
-  padding-block: 70px 118px;
 }
 .hero .kicker,
-.routeBand .kicker,
-.mast .kicker,
 .closing .kicker {
   color: white;
 }
 .hero .kicker i,
-.routeBand .kicker i,
-.mast .kicker i,
 .closing .kicker i {
   color: var(--bright);
 }
@@ -386,8 +348,6 @@ svg {
   letter-spacing: 0.185em;
 }
 .hero h1 {
-  font-size: clamp(50px, 5.05vw, 82px);
-  line-height: 1.065;
   letter-spacing: -0.058em;
   text-wrap: unset;
 }
@@ -395,16 +355,11 @@ svg {
   color: var(--bright);
   font-style: normal;
 }
-.hero p,
-.routeBand p,
-.mast p {
+.hero p {
   font-size: clamp(17px, 1.33vw, 21px);
-  color: #f0f3f8;
   line-height: 1.62;
   letter-spacing: -0.01em;
   margin-top: 23px;
-  max-width: min(41vw, 545px);
-  text-wrap: pretty;
 }
 .actions {
   display: flex;
@@ -544,50 +499,6 @@ svg {
 .quick a:hover {
   color: var(--accent);
 }
-.editorialPhoto,
-.stepPhoto {
-  overflow: hidden;
-  border-radius: 13px;
-  position: relative;
-  min-height: 440px;
-  isolation: isolate;
-}
-.editorialPhoto img {
-  object-position: 78% center;
-}
-.editorialPhoto > div {
-  position: absolute;
-  bottom: 25px;
-  left: 26px;
-  color: white;
-  font-size: 12px;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  font-weight: 650;
-}
-.editorialPhoto span {
-  color: var(--bright);
-  margin-right: 8px;
-}
-.routeBand > img,
-.mast.route > img {
-  object-position: 60% 52%;
-}
-.routeBand:before,
-.mast:before {
-  background: linear-gradient(
-    90deg,
-    #041229eb 0%,
-    #041229b0 36%,
-    #05112610 76%
-  );
-}
-.routeBand .wrap {
-  padding-block: clamp(80px, 9vw, 160px);
-}
-.routeBand .btn {
-  margin-top: 30px;
-}
 .sectionHead,
 .custom,
 .closing .wrap,
@@ -673,24 +584,13 @@ svg {
 }
 
 /* Service pages */
-.mast .wrap {
-  padding-block: clamp(80px, 7vw, 125px);
-}
-.mast h1 {
-  max-width: 15em;
-  font-size: clamp(46px, 4vw, 68px);
-}
-.mast p {
-  max-width: min(50%, 660px);
-}
 .serviceLayout {
   display: grid;
   grid-template-columns: minmax(280px, 30%) 1fr;
   gap: 10%;
   align-items: start;
 }
-.serviceLayout aside,
-.stepPhoto {
+.serviceLayout aside {
   position: sticky;
   top: 36px;
 }
@@ -791,13 +691,6 @@ details p {
 }
 .planShort svg {
   color: var(--red);
-}
-.stepPhoto {
-  height: 72vh;
-  max-height: 780px;
-}
-.stepPhoto img {
-  object-position: 78% center;
 }
 .process {
   grid-template-columns: 0.9fr 1.1fr;
@@ -1339,12 +1232,6 @@ select:focus {
   display: flex;
   gap: 24px;
 }
-
-@media (min-width: 1800px) {
-  .hero > img {
-    object-position: 50% 60%;
-  }
-}
 @media (max-width: 1200px) {
   .wrap {
     width: 90%;
@@ -1369,9 +1256,6 @@ select:focus {
   }
   .hero p {
     max-width: 465px;
-  }
-  .hero > img {
-    object-position: 58% 50%;
   }
   .footgrid {
     gap: 3%;
@@ -1411,14 +1295,8 @@ select:focus {
     grid-template-columns: 1.35fr 1fr;
     gap: 36px 8%;
   }
-  .hero > img {
-    object-position: 61% center;
-  }
   .hero p {
     max-width: 408px;
-  }
-  .mast h1 {
-    max-width: 65%;
   }
   .nav {
     gap: 23px;
@@ -1520,13 +1398,6 @@ select:focus {
     width: 100%;
     margin-bottom: 16px;
   }
-  .heroWrap {
-    min-height: 550px;
-    padding-block: 64px 120px;
-  }
-  .hero h1 {
-    font-size: 5.8vw;
-  }
   .hero p {
     max-width: 47vw;
   }
@@ -1534,9 +1405,6 @@ select:focus {
     padding: 14px 16px;
     gap: 10px;
     font-size: 14px;
-  }
-  .hero > img {
-    object-position: 54% center;
   }
   .serviceLayout {
     grid-template-columns: 1fr;
@@ -1574,9 +1442,6 @@ select:focus {
   .faq,
   .process {
     grid-template-columns: 1fr 1fr;
-  }
-  .stepPhoto {
-    height: 62vh;
   }
   .process li {
     gap: 14px;
@@ -1640,38 +1505,12 @@ select:focus {
       12px 0 currentColor;
     margin-right: 13px;
   }
-  .heroWrap {
-    padding-top: clamp(35px, 8.8vw, 54px);
-    padding-bottom: clamp(300px, 70vw, 366px);
-    min-height: 0;
-    display: block;
-  }
-  .hero h1 {
-    font-size: clamp(33px, 9.78vw, 55px);
-    line-height: 1.1;
-  }
   .hero p {
     font-size: 16px;
     line-height: 1.55;
     max-width: 515px;
     margin-top: 16px;
     min-height: 4.65em;
-  }
-  .hero > img,
-  .hero.dispatch > img {
-    top: auto !important;
-    height: 56% !important;
-    object-position: 78% center;
-  }
-  .hero:before {
-    background: linear-gradient(
-      to bottom,
-      var(--night) 44%,
-      rgba(8, 21, 44, 0.82) 50%,
-      rgba(8, 21, 44, 0.05) 67%,
-      transparent 78%,
-      #041123cf
-    );
   }
   .actions {
     margin-top: 24px;
@@ -1751,41 +1590,6 @@ select:focus {
   .category > p {
     font-size: 16px;
     margin-top: 16px;
-  }
-  .editorialPhoto,
-  .stepPhoto {
-    height: 80vw;
-    max-height: 450px;
-    min-height: 280px;
-  }
-  .stepPhoto {
-    display: none;
-  }
-  .routeBand .wrap,
-  .mast .wrap {
-    padding-block: 64px;
-  }
-  .routeBand p,
-  .mast p,
-  .mast h1 {
-    max-width: 480px;
-  }
-  .mast h1 {
-    font-size: clamp(38px, 8.5vw, 54px);
-  }
-  .mast p,
-  .routeBand p {
-    font-size: 16px;
-    margin-top: 16px;
-  }
-  .mast > img,
-  .mast.dispatch > img,
-  .routeBand > img {
-    object-position: 72% center;
-  }
-  .routeBand:before,
-  .mast:before {
-    background: linear-gradient(90deg, #041229ed, #04122972);
   }
   .sectionHead,
   .custom,
@@ -1956,9 +1760,6 @@ select:focus {
   }
   .brand img {
     width: 82px;
-  }
-  .hero h1 {
-    font-size: 9.7vw;
   }
   .hero .kicker {
     font-size: 9.5px;

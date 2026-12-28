@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Manrope, Inter } from "next/font/google"
 import "./globals.css"
 import "./brand.css"
+import "./studio.css"
 import { PreferencesProvider } from "@/components/preferences"
 import { Motion } from "@/components/motion"
 import { Header } from "@/components/header"
@@ -14,13 +15,11 @@ const heading = Manrope({
   variable: "--display",
 })
 const body = Inter({ subsets: ["latin"], display: "swap", variable: "--body" })
+export const viewport = { themeColor: "#061329" }
 export const metadata: Metadata = {
   metadataBase: new URL(company.site),
-  ...meta(
-    "Truck Dispatch & Back Office Support",
-    "Dedicated truck dispatch, rate negotiation, billing and operations support for owner-operators and trucking fleets across the US and Canada.",
-    "/",
-  ),
+  ...meta("/"),
+  applicationName: "Radiance Trucking Solutions",
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -33,7 +32,15 @@ export const metadata: Metadata = {
   robots:
     process.env.VERCEL_ENV === "preview"
       ? { index: false, follow: false }
-      : { index: true, follow: true },
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+          },
+        },
 }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

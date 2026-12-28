@@ -1,9 +1,12 @@
+import { PageInfo } from "@/components/page-info"
 import { Journey, Freight } from "@/components/journey"
 import Hero from "@/components/hero"
 import { Label } from "@/components/common"
 import { Enquiry } from "@/components/enquiry"
 import {
   Headset,
+  Route,
+  Folders,
   ShieldCheck,
   FileCheck2,
   MapPin,
@@ -14,7 +17,7 @@ import {
   Check,
 } from "lucide-react"
 import { company, serviceList, plans } from "@/lib/rts"
-import Image from "next/image"
+import { TripEnvelope } from "@/components/trip-envelope"
 import Link from "next/link"
 
 const values = [
@@ -42,6 +45,7 @@ const values = [
 export default function Home() {
   return (
     <>
+      <PageInfo path="/" />
       <Hero />
       <section aria-label="Our commitments" className="trust">
         <div className="wrap trustGrid">
@@ -84,16 +88,7 @@ export default function Home() {
             View all seven services <ArrowRight />
           </Link>
         </div>
-        <div className="editorialPhoto">
-          <Image
-            fill
-            alt="Freight prepared for collection inside a distribution warehouse"
-            src="/assets/warehouse-dock.jpg"
-          />
-          <div>
-            <span>RTS</span> Pickup coordination
-          </div>
-        </div>
+        <TripEnvelope />
       </section>
       <Freight />
       <Journey />
@@ -109,8 +104,15 @@ export default function Home() {
         </div>
         <div className="twocol">
           {plans.map((p) => (
-            <article key={p.slug}>
-              <h3>{p.name}</h3>
+            <article key={p.slug} className={"choice " + p.slug}>
+              <h3>
+                {p.name}
+                {p.slug === "dispatch" ? (
+                  <Route aria-hidden />
+                ) : (
+                  <Folders aria-hidden />
+                )}
+              </h3>
               <p>{p.summary}</p>
               <ul className="checklist">
                 {p.items.slice(0, 3).map((t) => (

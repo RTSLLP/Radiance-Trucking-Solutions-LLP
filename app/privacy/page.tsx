@@ -1,15 +1,13 @@
+import { PageInfo } from "@/components/page-info"
 import { CookieSettings } from "@/components/preferences"
 import { company } from "@/lib/rts"
 import { Label } from "@/components/common"
 import { meta } from "@/lib/metadata"
-export const metadata = meta(
-  "Privacy policy",
-  "How we handle the information you send through our public enquiry forms.",
-  "/privacy",
-)
+export const metadata = meta("/privacy")
 export default function Privacy() {
   return (
     <article className="wrap section document">
+      <PageInfo path="/privacy" />
       <Label>Website privacy</Label>
       <h1>Privacy policy</h1>
       <div className="notice">

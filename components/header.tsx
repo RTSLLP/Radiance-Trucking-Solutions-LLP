@@ -62,9 +62,9 @@ export function Header() {
           aria-label="Radiance Trucking Solutions home"
         >
           <Image
-            src="/brand/horizontal.webp"
-            width={215}
-            height={56}
+            src="/assets/branding/rts-mark-white-red.png"
+            width={362}
+            height={104}
             alt="RTS"
             priority
           />

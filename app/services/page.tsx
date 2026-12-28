@@ -1,21 +1,19 @@
+import { PageInfo } from "@/components/page-info"
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react"
 import Link from "next/link"
 import { Mast, ContactBar, Label } from "@/components/common"
 import { serviceList, plans } from "@/lib/rts"
 import { meta } from "@/lib/metadata"
-export const metadata = meta(
-  "Carrier services",
-  "Explore dispatch, freight research, driver communication, billing, compliance administration, roadside coordination and business support.",
-  "/services",
-)
+export const metadata = meta("/services")
 export default function Services() {
   return (
     <>
+      <PageInfo path="/services" />
       <Mast
         label="Our services"
         title="Carrier services"
         copy="Build a support team around your lanes, equipment and working hours. Explore what RTS can handle on your behalf."
-        photo="route"
+        art="catalogue"
       />
       <div className="wrap section serviceLayout">
         <aside>

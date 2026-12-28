@@ -1,7 +1,6 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react"
-import Image from "next/image"
 import Link from "next/link"
-import { Highway } from "./highway"
+import { MastArt, type Illustration } from "./mast-art"
 import { company } from "@/lib/rts"
 
 export function Label({ children }: { children: React.ReactNode }) {
@@ -16,33 +15,22 @@ export function Mast({
   label,
   title,
   copy,
-  photo = "route",
+  art,
 }: {
   label: string
   title: string
   copy: string
-  photo?: "route" | "dispatch" | "highway" | "fleet"
+  art: Illustration
 }) {
   return (
-    <section className={"mast " + photo}>
-      {photo === "highway" ? (
-        <Highway />
-      ) : (
-        <Image
-          fill
-          src={
-            photo === "fleet"
-              ? "/assets/na-truck-1.jpg"
-              : "/images/" + photo + ".webp"
-          }
-          priority
-          alt=""
-        />
-      )}
+    <section className={"pageIntro " + art}>
       <div className="wrap">
-        <Label>{label}</Label>
-        <h1>{title}</h1>
-        <p>{copy}</p>
+        <div className="introCopy">
+          <Label>{label}</Label>
+          <h1>{title}</h1>
+          <p>{copy}</p>
+        </div>
+        <MastArt art={art} />
       </div>
     </section>
   )

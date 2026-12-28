@@ -1,187 +1,6 @@
-/* Brand and photographic layouts */
-:root {
-  --bar: 88px;
-}
-.topbar {
-  background: white;
-  color: var(--ink);
-  border-bottom: 1px solid #101f3614;
-}
-.bar .brand img {
-  width: clamp(166px, 14vw, 218px);
-}
-.navItem,
-.current,
-.navItem:hover {
-  color: var(--ink);
-}
-.navItem {
-  font-weight: 620;
-}
-.navItem > a:after {
-  background: var(--red);
-}
+/* Motion and supporting sections */
 .barActions .small {
   min-height: 46px;
-}
-.hero .heroWrap {
-  min-height: clamp(565px, 48vw, 820px);
-}
-.hero.original {
-  background: #f7f7f9;
-  color: var(--ink);
-}
-.hero.original:before {
-  background: linear-gradient(90deg, #fafbfc, #f6f6f8 49%, #dce6f4);
-}
-.original .kicker,
-.original .position span,
-.original .glass {
-  color: var(--ink);
-}
-.original .kicker i {
-  color: var(--red);
-}
-.original .glass {
-  background: #ffffff35;
-  border-color: #0b193382;
-}
-.original .glass:hover {
-  background: var(--ink);
-  color: white;
-}
-.original h1 {
-  font-size: clamp(44px, 4.85vw, 81px);
-}
-.original em,
-.aboutHero em {
-  font-style: normal;
-  color: var(--red);
-}
-.hero.original p {
-  color: #364359;
-  max-width: min(36vw, 520px);
-}
-.original .segments button:not([aria-current="true"]):after {
-  background: #0b193348;
-}
-.original .arrows button {
-  background: #0712279e;
-  backdrop-filter: blur(7px);
-  color: white;
-}
-.original .arrows button:hover {
-  background: var(--red);
-}
-.portArt {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  transform: translateY(var(--shift, 0));
-}
-.portArt img {
-  height: 100%;
-  width: auto;
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  /* Keep the original port and red sweep, replacing the artwork's baked-in buttons with live links. */
-  clip-path: polygon(
-    40% 0,
-    100% 0,
-    100% 100%,
-    0 100%,
-    0 83%,
-    30% 83%,
-    30% 72%,
-    40% 72%
-  );
-  mask-image:
-    linear-gradient(90deg, transparent 40%, black 44%),
-    linear-gradient(0deg, black 24%, transparent 32%);
-}
-.portArt:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #fafbfc 4%, transparent 23%);
-}
-.highwayFrame {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  container-type: size;
-}
-.roadShot {
-  width: max(100cqw, 244.64cqh);
-  aspect-ratio: 1962/802;
-  position: absolute;
-  left: 82%;
-  top: 50%;
-  transform: translate(-82%, -50%) translateY(var(--shift, 0));
-}
-.roadShot > img {
-  width: 100%;
-  height: 100%;
-}
-.trailerMark {
-  position: absolute;
-  left: 85.8%;
-  top: 41%;
-  width: 10%;
-  transform-origin: left;
-  transform: perspective(24cqw) rotateY(46deg) skewY(22deg);
-  mix-blend-mode: multiply;
-  opacity: 0.91;
-}
-.trailerMark img {
-  width: 100%;
-  height: auto;
-}
-.hero.highway:before {
-  background:
-    linear-gradient(90deg, #041124f7, #041124b0 35%, #04112408 68%),
-    linear-gradient(0deg, #07122494, transparent 30%);
-}
-.hero.highway p {
-  max-width: min(39vw, 535px);
-}
-.mast.highway .roadShot {
-  top: 53%;
-}
-.mast.fleet img {
-  object-position: 50% 58%;
-  transform: translateX(17%) scale(1.09);
-}
-.mast.fleet:before {
-  background: linear-gradient(
-    90deg,
-    #08152c 13%,
-    #041229d6 32%,
-    #0412297a 55%,
-    #05112618
-  );
-}
-.mast.fleet h1 {
-  max-width: 11.8em;
-}
-.mast.fleet p {
-  max-width: min(47%, 610px);
-}
-.feature .editorialPhoto img {
-  object-position: 52% 50%;
-}
-.feature .editorialPhoto:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(0deg, #06152ccb, transparent 35%);
-}
-.stepPhoto img {
-  object-position: 50% center;
 }
 @keyframes slideOn {
   from {
@@ -385,10 +204,6 @@
   .pinned {
     position: static;
   }
-  .roadShot,
-  .portArt {
-    --shift: 0px;
-  }
   .tripWindow img {
     transform: none;
   }
@@ -400,39 +215,6 @@
 }
 
 /* Company */
-.aboutHero {
-  border-bottom: 1px solid var(--line);
-}
-.aboutHero .wrap {
-  display: grid;
-  grid-template-columns: 1.18fr 0.82fr;
-  align-items: center;
-  gap: 7%;
-  padding-block: clamp(50px, 5.6vw, 98px);
-}
-.aboutHero h1 {
-  line-height: 1.09;
-  max-width: 11em;
-}
-.aboutHero h1 em {
-  display: block;
-}
-.aboutHero p {
-  font-size: clamp(17px, 1.35vw, 21px);
-  line-height: 1.6;
-  margin-top: 22px;
-  text-wrap: pretty;
-  max-width: 600px;
-}
-.aboutHero .btn {
-  margin-top: 28px;
-}
-.aboutHero img {
-  width: 100%;
-  max-width: 480px;
-  height: auto;
-  justify-self: center;
-}
 .aboutStory {
   align-self: center;
 }
@@ -840,40 +622,9 @@ body:has(.cookies) .foot {
 html:has(.cookies) {
   scroll-padding-bottom: 140px;
 }
-@media (min-width: 1710px) {
-  .hero.original {
-    max-width: 2160px;
-    margin-inline: auto;
-  }
-  .hero.original .heroWrap {
-    min-height: min(47vw, 1020px);
-  }
-  .original .heroText {
-    padding-bottom: 34px;
-  }
-}
 @media (max-width: 1200px) {
   .credentials {
     gap: 18px;
-  }
-  .hero.original .heroWrap {
-    min-height: max(46vw, 512px);
-  }
-  .hero.original h1 {
-    font-size: 4.85vw;
-  }
-  .hero.original p {
-    max-width: 36vw;
-  }
-  .original .heroText {
-    padding-bottom: 18px;
-  }
-  .original .btn {
-    padding-inline: 18px;
-    gap: 12px;
-  }
-  .original .actions {
-    gap: 12px;
   }
   .foot .footnote {
     grid-template-columns: 1fr auto;
@@ -891,43 +642,6 @@ html:has(.cookies) {
   }
 }
 @media (max-width: 1050px) {
-  .hero.original .heroText {
-    padding-bottom: 0;
-  }
-  .hero.original h1 {
-    font-size: 4.65vw;
-  }
-  .hero.original p {
-    max-width: 37vw;
-    font-size: 16px;
-  }
-  .hero.original .btn {
-    font-size: 14px;
-    padding: 12px 14px;
-    gap: 9px;
-  }
-  .hero.original .portArt img {
-    right: -8px;
-  }
-  .hero.original .heroWrap {
-    min-height: 48vw;
-    padding-block: 48px 90px;
-  }
-  .hero.original .btn {
-    padding-inline: 13px;
-  }
-  .hero.original .actions {
-    margin-top: 22px;
-  }
-  .hero.original .position {
-    gap: 10px;
-  }
-  .hero.original .segments button {
-    width: 32px;
-  }
-  .hero .kicker {
-    font-size: 11px;
-  }
   .pricing .estimate {
     grid-template-columns: 1fr 1fr;
     gap: 32px 7%;
@@ -973,71 +687,6 @@ html:has(.cookies) {
   }
 }
 @media (max-width: 940px) {
-  :root {
-    --bar: 74px;
-  }
-  .topbar .nav {
-    background: white;
-    padding-bottom: 15px;
-  }
-  .navItem {
-    border-color: var(--line);
-  }
-  .navItem.current > a {
-    color: var(--accent);
-  }
-  .drop {
-    box-shadow: none;
-    background: var(--tint);
-  }
-  .hero.original .heroWrap {
-    min-height: max(49vw, 405px);
-    padding-block: 38px 85px;
-  }
-  .hero.original .portArt img {
-    right: -22px;
-  }
-  .hero.original p {
-    margin-top: 16px;
-    max-width: 40vw;
-  }
-  .hero.original .kicker {
-    margin-bottom: 16px;
-  }
-  .hero.original .actions .btn {
-    font-size: 13px;
-    gap: 6px;
-    padding-inline: 12px;
-  }
-  .hero.original .actions .btn svg {
-    width: 16px;
-  }
-  .hero.original .glass {
-    background: white;
-  }
-  .hero.original .btn {
-    padding-inline: 12px;
-    min-height: 47px;
-  }
-  .hero .kicker {
-    letter-spacing: 0.115em;
-  }
-  .hero.highway p {
-    max-width: 44vw;
-  }
-  .hero.highway .roadShot {
-    left: 62%;
-    transform: translate(-62%, -50%) translateY(var(--shift, 0));
-  }
-  .mast.highway .roadShot {
-    left: 61%;
-    transform: translate(-61%, -50%);
-  }
-  .hero.highway:before {
-    background:
-      linear-gradient(90deg, #041124eb, #041124b0 35%, #04112408 75%),
-      linear-gradient(0deg, #071224aa, transparent 28%);
-  }
   .tripGrid {
     gap: 5%;
   }
@@ -1066,113 +715,8 @@ html:has(.cookies) {
   }
 }
 @media (max-width: 760px) {
-  :root {
-    --bar: 69px;
-  }
-  .bar .brand img {
-    width: 151px;
-  }
   .barActions .small {
     min-height: 38px;
-  }
-  .hero .heroWrap,
-  .hero.original .heroWrap {
-    min-height: 0;
-    padding-top: 36px;
-    padding-bottom: clamp(286px, 72vw, 366px);
-  }
-  .hero .kicker {
-    letter-spacing: 0.13em;
-    font-size: 10px;
-  }
-  .hero .heroWrap h1,
-  .hero.original .heroWrap h1 {
-    font-size: clamp(31px, 9.65vw, 52px);
-  }
-  .hero.original p,
-  .hero.highway p {
-    font-size: clamp(14px, 4vw, 16px);
-    max-width: 495px;
-  }
-  .hero.original:before {
-    background: #f8f8f9;
-  }
-  .hero.original .actions {
-    gap: 10px;
-    margin-top: 24px;
-  }
-  .hero .actions .btn {
-    padding-inline: 12px;
-  }
-  .portArt {
-    top: auto;
-    bottom: 0;
-    height: clamp(300px, 77vw, 394px);
-    width: 100%;
-  }
-  .portArt img {
-    clip-path: none;
-    mask-image: none;
-  }
-  .hero.original .portArt img {
-    right: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 91% 50%;
-  }
-  .portArt:after {
-    background:
-      linear-gradient(to bottom, #f8f8f9 0, #f8f8f944 11%, transparent 24%),
-      linear-gradient(0deg, #031127b8, transparent 25%);
-  }
-  .original .position,
-  .original .position span {
-    color: white;
-  }
-  .original .segments button:not([aria-current="true"]):after {
-    background: #ffffff85;
-  }
-  .original .arrows button {
-    background: #06193277;
-  }
-  .hero.highway .highwayFrame {
-    height: 55%;
-    top: auto;
-  }
-  .hero.highway .roadShot {
-    left: 93%;
-    transform: translate(-93%, -50%);
-  }
-  .hero.highway:before {
-    background: linear-gradient(
-      to bottom,
-      var(--night) 45%,
-      #08152cb8 53%,
-      transparent 68%,
-      transparent 78%,
-      #041123cf
-    );
-  }
-  .hero.highway .trailerMark {
-    transform: perspective(155px) rotateY(46deg) skewY(22deg);
-  }
-  .mast.fleet p {
-    max-width: 490px;
-  }
-  .mast.fleet img {
-    object-position: 36% center;
-    transform: none;
-  }
-  .mast.fleet:before {
-    background: #08162d9e;
-  }
-  .mast.highway .roadShot {
-    left: 74%;
-    transform: translate(-74%, -50%);
-  }
-  .mast.highway:before {
-    background: linear-gradient(90deg, #061328ed 5%, #06132888);
   }
   .freight .wrap {
     padding-block: 34px;
@@ -1228,21 +772,10 @@ html:has(.cookies) {
   .tripGrid p {
     margin-top: 12px;
   }
-  .aboutHero .wrap,
   .aboutRole {
     grid-template-columns: 1fr;
     gap: 32px;
     padding-block: 44px;
-  }
-  .aboutHero img {
-    width: 66%;
-    max-width: 295px;
-  }
-  .aboutHero h1 {
-    font-size: clamp(38px, 9.7vw, 54px);
-  }
-  .aboutPhoto {
-    order: 2;
   }
   .aboutRole p {
     font-size: 16px;
@@ -1355,45 +888,12 @@ html:has(.cookies) {
     scroll-padding-bottom: 195px;
   }
 }
-@media (min-width: 481px) and (max-width: 760px) {
-  .hero.original .portArt {
-    height: 75vw;
-    max-height: 483px;
-  }
-  .hero.original .heroWrap {
-    padding-bottom: min(75vw, 483px);
-  }
-}
 @media (max-width: 500px) {
-  .hero.original .actions .btn,
-  .hero .actions .btn {
-    padding-inline: 4px;
-    font-size: clamp(12px, 3.45vw, 14px);
-    gap: 7px;
-  }
-  .hero .actions .btn,
-  .hero.original .actions .btn {
-    min-height: 48px;
-    padding-inline: 4px;
-    font-size: clamp(12px, 3.45vw, 14px);
-  }
-  .bar .brand img {
-    width: clamp(117px, 36vw, 152px);
-  }
-  .bar {
-    gap: 8px;
-  }
   .foot .footline {
     font-size: 12px;
   }
 }
 @media (max-width: 370px) {
-  .hero .kicker {
-    font-size: 9px;
-  }
-  .bar .brand img {
-    width: 117px;
-  }
   .barActions .small {
     font-size: 12px;
     padding: 8px 10px;
@@ -1425,17 +925,6 @@ html:has(.cookies) {
   bottom: 0;
   width: 100%;
   height: auto;
-}
-@media (min-width: 761px) and (max-width: 820px) {
-  .hero.original .actions .btn svg {
-    display: none;
-  }
-  .hero.original .actions .btn {
-    padding-inline: 14px;
-  }
-  .hero.original .segments button {
-    width: 26px;
-  }
 }
 .direct h2 {
   display: flex;
@@ -1486,16 +975,6 @@ html:has(.cookies) {
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 760px) {
-  .original .position {
-    padding: 0 12px;
-    background: #06152cb3;
-    border-radius: 24px;
-    gap: 9px;
-    backdrop-filter: blur(6px);
-  }
-  .original .segments button {
-    width: 27px;
-  }
   .billingNote > div {
     min-width: 0;
   }

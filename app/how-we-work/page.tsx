@@ -1,12 +1,9 @@
+import { PageInfo } from "@/components/page-info"
 import { ContactBar, Mast, Label } from "@/components/common"
 import { processSteps } from "@/lib/rts"
-import Image from "next/image"
+import { TripGuide } from "@/components/trip-guide"
 import { meta } from "@/lib/metadata"
-export const metadata = meta(
-  "How we work",
-  "Follow the process from your initial enquiry through load decisions, driver communication, delivery records and invoicing.",
-  "/how-we-work",
-)
+export const metadata = meta("/how-we-work")
 const questions = [
   [
     "Who decides which loads I take?",
@@ -25,6 +22,14 @@ const questions = [
     "We email your invoice every two weeks for biweekly payment. Your Order Confirmation sets the currency, fees, timing and due dates. Freight payments go directly to your business or its designated payee.",
   ],
   [
+    "What equipment can I discuss with a dispatcher?",
+    "Tell us if you run a dry van, reefer, flatbed, step deck or power-only truck. For a reefer, include the temperature range you can maintain. For a flatbed, tell us about deck space and tarping preferences. We use these details when reviewing loads for your lanes.",
+  ],
+  [
+    "Can RTS help with US–Canada cross-border loads?",
+    "Yes. Tell us the crossing, your delivery window and who handles customs clearance. We can help organize border paperwork, follow up on missing documents and relay revised arrival times. Customs clearance stays with you or your broker.",
+  ],
+  [
     "What information should I have ready?",
     "Start with your equipment, preferred lanes, number of trucks and current priorities. Keep driver records, identity documents and financial details out of the public form.",
   ],
@@ -32,23 +37,18 @@ const questions = [
 export default function Process() {
   return (
     <>
+      <PageInfo path="/how-we-work" />
       <Mast
         label="How it works"
-        photo="highway"
+        art="workflow"
         title="From first call to delivery"
         copy="See how our team works with your drivers, brokers and customers while you stay in control of each trip."
       />
       <div className="wrap section split process">
-        <div className="stepPhoto">
-          <Image
-            src="/assets/na-truck-3.jpg"
-            alt="A semi-trailer parked as the sun sets"
-            fill
-          />
-        </div>
+        <TripGuide />
         <ol>
           {processSteps.map(([title, copy], i) => (
-            <li key={title}>
+            <li id={"step-" + (i + 1)} key={title}>
               <span>0{i + 1}</span>
               <div>
                 <h2>{title}</h2>

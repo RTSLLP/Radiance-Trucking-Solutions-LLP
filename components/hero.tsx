@@ -4,14 +4,15 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, ArrowRight, ArrowLeft } from "lucide-react"
 import { Label } from "./common"
-import { Highway } from "./highway"
 
 const slides = [
   {
-    image: "original",
+    image: "port",
+    src: "/brand/port.webp",
+    alt: "RTS truck at a port beneath a globe showing North America",
     label: "Radiance Trucking Solutions",
     title: ["Your partner", "behind ", "every mile"],
-    copy: "Dedicated dispatch and back office support for owner‑operators and fleets across the US and Canada.",
+    copy: "Dedicated truck dispatch and back office support for owner-operators and fleets across the US and Canada.",
     cta: "Get a dispatcher",
     url: "/contact",
     secondary: "Explore services",
@@ -19,6 +20,8 @@ const slides = [
   },
   {
     image: "highway",
+    src: "/images/highway.webp",
+    alt: "White tractor-trailer on a mountain highway at sunrise",
     label: "RTS Dispatch",
     title: ["The right load,", "on your terms", ""],
     copy: "We check rates, timing and empty miles against your priorities. You choose the load and we coordinate the trip.",
@@ -28,10 +31,12 @@ const slides = [
     link: "/how-we-work",
   },
   {
-    image: "dispatch",
+    image: "operations",
+    src: "/brand/operations.webp",
+    alt: "An RTS trip folder on a road map with a pen and a scale model truck",
     label: "RTS Operations",
     title: ["You drive.", "We run the office", ""],
-    copy: "From the first pickup call to the last invoice, we organize your trip files, appointments and payment follow‑ups.",
+    copy: "From the first pickup call to the last invoice, we organize your trip files, appointments and payment follow-ups.",
     cta: "Compare plans",
     url: "/pricing",
     secondary: "Talk to RTS",
@@ -69,29 +74,23 @@ export default function Hero() {
         start.current = null
       }}
     >
-      {index === 0 ? (
-        <picture className="portArt">
-          <source media="(max-width: 760px)" srcSet="/brand/port.webp" />
-          <Image
-            loading="eager"
-            fetchPriority="high"
-            src="/brand/hero.webp"
-            alt="RTS truck at a port beneath a globe showing North America"
-            width={1717}
-            height={916}
-          />
-        </picture>
-      ) : index === 1 ? (
-        <Highway />
-      ) : (
-        <Image
-          className="scene"
-          alt="Dispatcher reviewing a trip at the operations desk"
-          src="/images/dispatch.webp"
-          fill
-          loading="eager"
-        />
-      )}
+      <div className="heroArt">
+        {slides.map(({ image, src, alt }, i) => (
+          <div
+            key={image}
+            className={"poster " + image}
+            aria-hidden={index !== i}
+          >
+            <Image
+              alt={alt}
+              src={src}
+              fill
+              loading="eager"
+              fetchPriority={i === 0 ? "high" : "low"}
+            />
+          </div>
+        ))}
+      </div>
       <div className="wrap heroWrap">
         <div className="heroText" aria-live="polite" aria-atomic="true">
           <div key={s.image} className="slideContent">

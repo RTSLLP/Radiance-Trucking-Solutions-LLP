@@ -1,3 +1,4 @@
+import { PageInfo } from "@/components/page-info"
 import Image from "next/image"
 import Link from "next/link"
 import {
@@ -9,11 +10,7 @@ import {
 } from "lucide-react"
 import { ContactBar, Label } from "@/components/common"
 import { meta } from "@/lib/metadata"
-export const metadata = meta(
-  "About RTS",
-  "Meet the operations desk behind Radiance Trucking Solutions and see how we support carriers across the US and Canada.",
-  "/about",
-)
+export const metadata = meta("/about")
 const desk = [
   {
     Icon: Radio,
@@ -42,6 +39,7 @@ const marks = [
 export default function About() {
   return (
     <>
+      <PageInfo path="/about" />
       <section className="aboutHero">
         <div className="wrap">
           <div>
@@ -58,21 +56,23 @@ export default function About() {
               Meet your dispatcher <ArrowUpRight />
             </Link>
           </div>
+          <div className="aboutPortrait">
+            <Image
+              src="/images/dispatch.webp"
+              alt="A dispatcher at work with a headset and route screens"
+              priority
+              fill
+            />
+          </div>
+        </div>
+      </section>
+      <section className="wrap section split about">
+        <div className="aboutPhoto">
           <Image
             src="/brand/master.webp"
             width={700}
             height={700}
-            priority
             alt="Radiance Trucking Solutions LLP — Your partner behind every mile"
-          />
-        </div>
-      </section>
-      <section className="wrap section split about">
-        <div className="editorialPhoto aboutPhoto">
-          <Image
-            src="/images/dispatch.webp"
-            alt="A dispatcher at work with a headset and route screens"
-            fill
           />
         </div>
         <div className="aboutStory">

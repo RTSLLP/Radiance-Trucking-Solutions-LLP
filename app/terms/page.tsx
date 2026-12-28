@@ -1,11 +1,8 @@
+import { PageInfo } from "@/components/page-info"
 import Link from "next/link"
 import { Label } from "@/components/common"
 import { meta } from "@/lib/metadata"
-export const metadata = meta(
-  "Terms of service",
-  "Public reference for RTS service scope, carrier responsibilities, fees and contract formation.",
-  "/terms",
-)
+export const metadata = meta("/terms")
 const sections = [
   [
     "Contract formation",
@@ -40,6 +37,7 @@ const sections = [
 export default function Terms() {
   return (
     <article className="wrap section document">
+      <PageInfo path="/terms" />
       <Label>Public reference · Version 1.1</Label>
       <h1>Terms of service and conditions of business</h1>
       <div className="notice">
