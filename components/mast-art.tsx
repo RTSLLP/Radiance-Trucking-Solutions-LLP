@@ -134,17 +134,18 @@ function PlanPair() {
     <div className="planPair" aria-hidden="true">
       {plans.map((plan, i) => (
         <div className={"pass " + plan.slug} key={plan.slug}>
-          <Image
-            src={
-              i === 0
-                ? "/brand/wordmark.webp"
-                : "/assets/branding/rts-mark-white-red.png"
-            }
-            width={120}
-            height={36}
-            alt=""
-          />
-          {i === 0 ? <Route /> : <Folders />}
+          <svg
+            className="passMark"
+            viewBox="0 0 362 104"
+            shapeRendering="geometricPrecision"
+          >
+            <Wordmark />
+          </svg>
+          {i === 0 ? (
+            <Route className="passIcon" />
+          ) : (
+            <Folders className="passIcon" />
+          )}
           <div>{plan.name.split(" ")[1]}</div>
           <svg viewBox="0 0 320 160" fill="none" className="engraving">
             {Array.from({ length: 17 }, (_, n) => (

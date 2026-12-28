@@ -11,7 +11,7 @@ export default function Page() {
         label="Plans & pricing"
         title="Dispatch or full back office support?"
         art="coverage"
-        copy="Compare daily responsibilities, check exactly when a load fee applies and estimate what you’ll pay."
+        copy="Compare plans and estimate your monthly cost or your next two-week invoice."
       />
       <Pricing />
     </>

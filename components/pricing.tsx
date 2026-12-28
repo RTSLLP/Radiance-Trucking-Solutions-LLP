@@ -8,7 +8,7 @@ import {
   Minus,
   Plus,
   ArrowRight,
-  Calculator,
+  Truck,
   CalendarDays,
   FileCheck2,
   ArrowDown,
@@ -49,22 +49,32 @@ const comparison = [
     "We also locate repair or towing options, arrange your approved provider and file the service paperwork.",
   ],
 ]
+// Divide the annual base once for the whole fleet, then round to cents.
+const twoWeekCents = (monthly: number) => Math.round((monthly * 12 * 100) / 26)
+
 export function Pricing() {
   const { market, setMarket } = useCurrency()
   const [plan, pick] = useState(0)
   const [count, setCount] = useState("1")
-  const [linehaul, enter] = useState("")
+  const [invoice, setInvoice] = useState(false)
+  // A month's freight must never carry over to a two-week invoice.
+  const [amounts, setAmounts] = useState({ month: "", fortnight: "" })
+  const period = invoice ? "fortnight" : "month"
+  const linehaul = amounts[period]
+  const enter = (value: string) =>
+    setAmounts((prev) => ({ ...prev, [period]: value }))
   const trucks = Number(count)
   const countValid = /^[1-9]\d{0,2}$/.test(count)
   const amountValid = linehaul === "" || /^\d{1,9}(\.\d{0,2})?$/.test(linehaul)
   const valid = countValid && amountValid
   const f = (n: number) => money(n, market)
-  const payment = (monthly: number) =>
-    f(Math.round((monthly * 1200) / 26) / 100)
-  const base = rates[market][plan] * trucks
+  const monthlyRate = rates[market][plan]
+  const monthlyBase = monthlyRate * trucks
+  const baseCents = invoice ? twoWeekCents(monthlyBase) : monthlyBase * 100
   const percent = plans[plan].percent
-  const fee =
-    Math.round((Math.round(Number(linehaul) * 100) * percent) / 100) / 100
+  const feeCents = Math.round(
+    (Math.round(Number(linehaul) * 100) * percent) / 100,
+  )
   const destination = (slug: string, number?: number) =>
     "/contact?plan=" +
     slug +
@@ -76,7 +86,7 @@ export function Pricing() {
       <div className="sectionHead">
         <div>
           <Label>Monthly plans</Label>
-          <h2>Choose your coverage.</h2>
+          <h2>Choose your plan</h2>
         </div>
         <div className="switch" role="group" aria-label="Billing market">
           {(["USD", "CAD"] as const).map((currency) => (
@@ -92,7 +102,7 @@ export function Pricing() {
       </div>
       <div className="billingLine">
         <span>
-          <CalendarDays size={19} /> Biweekly payments by email invoice
+          <CalendarDays size={19} /> We email invoices every two weeks.
         </span>
         <a href="#estimate">
           Estimate my cost <ArrowDown size={16} />
@@ -111,16 +121,12 @@ export function Pricing() {
             <h3>{p.name}</h3>
             <p>{p.summary}</p>
             <div className="cost">
-              <b>{f(rates[market][i])}</b> per active truck / month
+              <b>{f(rates[market][i])}</b> per truck per month
             </div>
-            <p className="perPeriod">
-              About {payment(rates[market][i])} per truck every two weeks
-            </p>
-            <p className="fee">
-              + {p.percent}% Load Sourcing &amp; Coordination Fee
-            </p>
+            <p className="fee">+ {p.percent}% on eligible loads</p>
             <small>
-              Only on the linehaul for loads RTS sources and coordinates.
+              Only on the linehaul for completed loads RTS finds and coordinates
+              for you.
             </small>
             <ul className="checklist">
               {p.items.map((t) => (
@@ -142,37 +148,40 @@ export function Pricing() {
       </div>
       <div className="priceExplainer">
         <div>
-          <FileCheck2 />
-          <h3>What the base covers</h3>
+          <Truck aria-hidden="true" />
+          <h3>You keep the full freight payment</h3>
           <p>
-            The monthly fee pays for ongoing support for each active truck,
-            including the calls, scheduling and records in your plan. It still
-            applies in a month when you find all your own loads.
+            RTS never books freight. You book each load under your own
+            authority. The full freight payment belongs to you and goes directly
+            to you or your designated payee. We invoice you separately for our
+            services.
           </p>
         </div>
         <div>
-          <Calculator />
-          <h3>When the percentage applies</h3>
+          <FileCheck2 aria-hidden="true" />
+          <h3>We confirm your price in writing</h3>
           <p>
-            The percentage applies only to the linehaul rate for completed loads
-            that RTS finds and coordinates for you. Leave out loads you find
-            yourself and any extra charges listed separately on the rate
-            confirmation.
+            Published rates may change over time. Your quote may vary based on
+            the services you need. The Order Confirmation you accept sets your
+            fees, currency and payment dates.
           </p>
         </div>
       </div>
-      <div className="estimate" id="estimate">
-        <div>
-          <Label>Fleet estimator</Label>
-          <h2>Monthly estimate</h2>
-          <p>
-            Enter the total eligible linehaul for all your trucks this month.
-            Leave it blank to see the base alone.
-          </p>
-          <p>
-            For example, a {f(2000)} linehaul adds {f((2000 * percent) / 100)}{" "}
-            with {plans[plan].name}.
-          </p>
+      <section
+        className="estimate"
+        id="estimate"
+        aria-labelledby="estimate-title"
+      >
+        <div className="estimateHead">
+          <h2 id="estimate-title">Estimate your cost</h2>
+          <div className="switch" role="group" aria-label="Estimate period">
+            <button aria-pressed={!invoice} onClick={() => setInvoice(false)}>
+              Monthly
+            </button>
+            <button aria-pressed={invoice} onClick={() => setInvoice(true)}>
+              Every 2 weeks
+            </button>
+          </div>
         </div>
         <div className="estimateForm">
           <label htmlFor="plan">Service plan</label>
@@ -205,6 +214,7 @@ export function Pricing() {
               step="1"
               value={count}
               aria-invalid={!countValid}
+              aria-describedby={countValid ? undefined : "trucks-error"}
               onChange={(e) => setCount(e.target.value)}
             />
             <button
@@ -215,7 +225,15 @@ export function Pricing() {
               <Plus />
             </button>
           </div>
-          <label htmlFor="linehaul">Eligible monthly linehaul ({market})</label>
+          {!countValid && (
+            <p id="trucks-error" role="alert">
+              Enter a whole number from 1 to 999.
+            </p>
+          )}
+          <label htmlFor="linehaul">
+            {invoice ? "Freight for these 2 weeks" : "Freight for the month"} (
+            {market})
+          </label>
           <input
             id="linehaul"
             type="text"
@@ -224,101 +242,96 @@ export function Pricing() {
             maxLength={15}
             value={linehaul}
             aria-invalid={!amountValid}
+            aria-describedby={
+              amountValid ? "freight-help" : "freight-error freight-help"
+            }
             onChange={(e) => enter(e.target.value.replace(/[, $]/g, ""))}
           />
-        </div>
-        <div className="total" aria-live="polite">
-          {valid ? (
-            <>
-              <span>
-                {linehaul ? "Estimated monthly total" : "Monthly base"}
-              </span>
-              <strong>{f(base + fee)}</strong>
-              <p>
-                {trucks} × {f(rates[market][plan])} per truck
-              </p>
-              <p>
-                {percent}% load fee {linehaul ? f(fee) : "excluded"}
-              </p>
-              <p>Before taxes and third-party costs</p>
-              <div className="interval">
-                <span>Biweekly base</span>
-                <b>≈ {payment(base)}</b>
-                <p>Plus fees on eligible loads in that period</p>
-              </div>
-              <Link
-                className="textlink"
-                href={destination(plans[plan].slug, trucks)}
-              >
-                Request this plan <ArrowRight />
-              </Link>
-            </>
-          ) : (
-            <p role="alert">
-              {!countValid
-                ? "Enter a whole number from 1 to 999."
-                : "Enter a nonnegative amount below 1 billion with up to two decimal places."}
+          {!amountValid && (
+            <p id="freight-error" role="alert">
+              Enter an amount from 0 to 999,999,999.99 with up to two decimal
+              places.
             </p>
           )}
-        </div>
-      </div>
-      <div className="billingNote">
-        <CalendarDays />
-        <div>
-          <h3>How payment works</h3>
-          <p>
-            We email your invoice every two weeks. For each active truck, we
-            multiply the monthly price by 12 and divide it across 26 payments.
-            We adjust for rounding by a cent where needed, then add the fees on
-            eligible loads for that period.
+          <p id="freight-help">
+            Use the linehaul amount on each rate confirmation for completed
+            loads RTS found and coordinated. Leave out extra charges and loads
+            you found yourself.
           </p>
+          <button
+            className="freightExample"
+            onClick={() => enter(linehaul ? "" : "2000")}
+          >
+            {linehaul ? "Clear amount" : "Use $2,000 as an example"}
+          </button>
+        </div>
+        <div className="total">
+          <div aria-live="polite" aria-atomic="true">
+            <h3>{invoice ? "Two-week estimate" : "Monthly estimate"}</h3>
+            {valid ? (
+              <>
+                <dl>
+                  <div>
+                    <dt>
+                      Base for {trucks} {trucks === 1 ? "truck" : "trucks"}
+                    </dt>
+                    <dd>{f(baseCents / 100)}</dd>
+                  </div>
+                  <div>
+                    <dt>{percent}% load fee</dt>
+                    <dd>{linehaul ? f(feeCents / 100) : "Not included"}</dd>
+                  </div>
+                </dl>
+                <span>{linehaul ? "Estimated total" : "Base fee only"}</span>
+                <strong>{f((baseCents + feeCents) / 100)}</strong>
+                <p>Before taxes and third-party costs</p>
+              </>
+            ) : (
+              <p>Check the highlighted fields to see your estimate.</p>
+            )}
+          </div>
+          {valid && (
+            <Link
+              className="btn red"
+              href={destination(plans[plan].slug, trucks)}
+            >
+              Request this plan <ArrowUpRight />
+            </Link>
+          )}
+        </div>
+        <div className="billingNote">
+          <h3>
+            <CalendarDays size={21} aria-hidden="true" /> How billing works
+          </h3>
           <p>
-            For one truck on {plans[plan].name}, that’s{" "}
-            {f(rates[market][plan] * 12)} in base fees for a full year. Your
-            Order Confirmation lists the payment dates. US carriers pay in USD
-            and Canadian carriers in CAD.
+            We email you an invoice every two weeks. It covers the base fee for
+            those two weeks plus any load fees for that period. If you find all
+            your own loads, you pay only the base fee.
           </p>
           <details className="billExample">
-            <summary>See a sample two-week invoice</summary>
-            <div>
-              <p>
-                One active truck on {plans[plan].name}, with {f(2000)} of
-                eligible linehaul during the two weeks.
-              </p>
-              <dl>
-                <div>
-                  <dt>Approximate base</dt>
-                  <dd>{payment(rates[market][plan])}</dd>
-                </div>
-                <div>
-                  <dt>
-                    {percent}% of {f(2000)}
-                  </dt>
-                  <dd>{f((2000 * percent) / 100)}</dd>
-                </div>
-                <div>
-                  <dt>Estimated subtotal</dt>
-                  <dd>
-                    {f(
-                      Math.round((rates[market][plan] * 1200) / 26) / 100 +
-                        (2000 * percent) / 100,
-                    )}
-                  </dd>
-                </div>
-              </dl>
-            </div>
+            <summary>How do you calculate the two-week base fee?</summary>
+            <p>
+              We spread 12 months of base fees across 26 invoices. For one truck
+              on {plans[plan].name}, {f(monthlyRate)} a month works out to{" "}
+              {f(monthlyRate * 12)} a year, or{" "}
+              {(monthlyRate * 1200) % 26 !== 0 ? "about " : ""}
+              {f(twoWeekCents(monthlyRate) / 100)} every two weeks. We adjust
+              for rounding by a cent when needed.
+            </p>
           </details>
-          <p>
-            Taxes and third-party costs such as government filing fees, testing,
-            towing or repairs are separate. We confirm custom work in writing
-            before it begins. Freight payments go to your business or your
-            designated payee.
-          </p>
+          <details>
+            <summary>What costs are separate?</summary>
+            <p>
+              Taxes and third-party charges such as permit fees, drug tests,
+              towing and repairs are separate. We agree on any custom work and
+              its cost in writing before we start.
+            </p>
+          </details>
           <Link href="/terms" className="textlink">
             Read the terms overview <ArrowRight />
           </Link>
         </div>
-      </div>
+      </section>
       <section className="comparison">
         <Label>Side by side</Label>
         <h2>What changes in your day?</h2>

@@ -263,35 +263,51 @@
 .plan.dark small {
   color: #d9e3f3;
 }
-.plan .perPeriod {
-  font-size: 14px;
-  margin-top: 4px;
-}
 .plan .fee {
-  margin-top: 18px;
+  margin-top: 6px;
+  font-size: 17px;
 }
 .priceExplainer {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6%;
-  padding-top: 46px;
+  padding-top: clamp(30px, 3.4vw, 48px);
 }
 .priceExplainer svg,
-.billingNote svg {
+.billingNote h3 svg {
   color: var(--accent);
-  width: 24px;
-  height: 24px;
 }
 .priceExplainer h3,
-.billingNote h3 {
-  font-size: 22px;
+.billingNote h3,
+.total h3 {
+  font-size: clamp(20px, 1.55vw, 24px);
   letter-spacing: -0.025em;
-  margin-block: 16px 12px;
+  line-height: 1.28;
+}
+.priceExplainer h3 {
+  margin-block: 14px 10px;
 }
 .pricing .estimate {
-  grid-template-columns: 1.06fr 1fr 1.07fr;
-  gap: 5%;
-  margin-top: 50px;
+  --inset: clamp(22px, 3.4vw, 48px);
+  margin-top: clamp(36px, 4vw, 60px);
+  padding: var(--inset);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px 6%;
+  align-items: stretch;
+}
+.estimateHead,
+.billingNote {
+  grid-column: 1 / -1;
+}
+.estimateHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+.estimateHead .switch {
+  flex: none;
+  background: #e1e7f0;
 }
 .estimateForm > input {
   display: block;
@@ -303,42 +319,97 @@
   margin-top: 7px;
   line-height: 1.5;
 }
+.estimateForm p,
+.freightExample {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-top: 9px;
+}
+.estimateForm [role="alert"],
+.freightExample {
+  color: var(--accent);
+  font-weight: 640;
+}
+.estimateForm input[aria-invalid="true"] {
+  outline: 2px solid var(--accent);
+}
+.freightExample {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  min-height: 32px;
+}
+.freightExample:hover {
+  color: var(--ink);
+}
 .total {
   min-width: 0;
-  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  border-radius: 10px;
+  padding: clamp(24px, 2.6vw, 40px);
+  background: var(--ink);
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.total dl {
+  margin: 20px 0;
+  padding-block: 16px;
+  border-block: 1px solid #ffffff3d;
+  display: grid;
+  gap: 10px;
+}
+.total dl > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-size: 15px;
+}
+.total dt,
+.total p {
+  color: #d2ddec;
+}
+.total dd {
+  font-weight: 630;
+  margin: 0;
 }
 .total strong {
-  line-height: 1.23;
-  margin-top: 6px;
+  color: white;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+  margin-top: 3px;
 }
-.interval {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid #ccd5e3;
-}
-.interval b {
-  font: 800 23px var(--display);
-  letter-spacing: -0.03em;
+.total .btn {
+  width: 100%;
 }
 .billingNote {
-  display: flex;
-  align-items: start;
-  gap: 22px;
-  margin-top: 40px;
-  max-width: 1020px;
+  border-top: 1px solid #cdd7e4;
+  padding-top: 26px;
 }
 .billingNote h3 {
-  margin-top: 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
-.billingNote p + p {
-  margin-top: 12px;
+.billingNote > p {
+  margin: 10px 0 18px;
+  max-width: 90ch;
+}
+.billingNote details {
+  border-block-start: 1px solid var(--line);
+}
+.billingNote summary {
+  padding-block: 14px;
+  font-size: 16px;
+}
+.billingNote details p {
+  margin: 0;
+  max-width: 86ch;
 }
 .billingNote .textlink {
-  margin-top: 16px;
-}
-.billingNote .textlink svg {
-  width: 18px;
-  height: 18px;
+  margin-top: 12px;
 }
 .comparison {
   padding-top: clamp(64px, 6vw, 104px);
@@ -592,10 +663,6 @@ html:has(.cookies) {
   }
 }
 @media (max-width: 1050px) {
-  .pricing .estimate {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px 7%;
-  }
   .tripGrid {
     gap: 7%;
   }
@@ -758,9 +825,32 @@ html:has(.cookies) {
     gap: 24px;
     margin-top: 32px;
   }
-  .billingNote {
-    gap: 12px;
+  .estimateHead {
     flex-direction: column;
+    align-items: start;
+  }
+  .estimateHead .switch button {
+    padding-inline: 4px;
+  }
+  .total {
+    padding: 22px;
+    border: 0;
+  }
+  .total .btn {
+    font-size: 14px;
+    gap: 8px;
+    padding: 12px 6px;
+  }
+  .total dl > div {
+    font-size: 14px;
+  }
+  .billingNote {
+    padding-top: 0;
+    border-top: none;
+  }
+  .billingNote summary,
+  .billingNote p {
+    font-size: 15px;
   }
   .compareHeading {
     display: none;
@@ -888,47 +978,5 @@ html:has(.cookies) {
   }
   .direct h2 img {
     width: 54px;
-  }
-}
-
-.billExample {
-  margin-block: 24px;
-  background: var(--tint);
-  border-radius: 9px;
-  padding-inline: clamp(14px, 2vw, 28px);
-}
-.billExample p {
-  padding-bottom: 8px;
-}
-.billExample dl {
-  margin: 0;
-  padding-bottom: 12px;
-}
-.billExample dl div {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 14px;
-  border-top: 1px solid var(--line);
-  padding-block: 12px;
-  font-size: 15px;
-}
-.billExample dl div:last-child {
-  font-weight: 700;
-}
-.billExample dd {
-  margin: 0;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-@media (max-width: 760px) {
-  .billingNote > div {
-    min-width: 0;
-  }
-  .billExample dl div {
-    font-size: 14px;
-  }
-  .billExample summary {
-    font-size: 15px;
   }
 }
