@@ -1,0 +1,194 @@
+import {
+  Headset,
+  FileText,
+  ShieldCheck,
+  MessagesSquare,
+  Wrench,
+  Route,
+  ChartNoAxesCombined,
+} from "lucide-react"
+
+export const company = {
+  name: "Radiance Trucking Solutions LLP",
+  site: "https://www.radiancetrucking.com",
+  email: "contactus@radiancetrucking.com",
+  canada: "+1 (519) 937-6622",
+  india: "+91 95186 08147",
+  facebook: "https://www.facebook.com/1442139938988494",
+  instagram: "https://www.instagram.com/radiancetruckingsolutions",
+}
+export const links = [
+  ["Home", "/"],
+  ["Services", "/services"],
+  ["How it works", "/how-we-work"],
+  ["Pricing", "/pricing"],
+  ["About us", "/about"],
+] as const
+export const serviceList = [
+  {
+    id: "dispatch-trip-coordination",
+    icon: Headset,
+    title: "Dispatch & trip coordination",
+    lead: "Keep drivers, appointments and delivery times aligned.",
+    example:
+      "If a driver is delayed at pickup, we contact the receiver about the delivery window and update the people waiting on that truck.",
+    items: [
+      "Driver check calls and dispatch updates",
+      "Route and trip planning assistance",
+      "Pickup and delivery appointments",
+      "ETA updates and reload planning",
+      "Daily dispatch reports",
+    ],
+  },
+  {
+    id: "freight-commercial-support",
+    icon: Route,
+    title: "Load sourcing & rate support",
+    lead: "Compare opportunities against your lanes, equipment and rate targets.",
+    example:
+      "Before you approve a load, we can check the pickup window, empty miles and offered rate with the broker and send the details to you.",
+    items: [
+      "Load board and market research",
+      "Lane planning and rate comparisons",
+      "Freight opportunity review",
+      "Rate negotiation on your behalf",
+      "Original rate confirmation follow-up",
+    ],
+  },
+  {
+    id: "communication-coordination",
+    icon: MessagesSquare,
+    title: "Driver & broker communication",
+    lead: "Give everyone involved in a trip a reliable point of contact.",
+    example:
+      "When an appointment changes, we confirm the new time with the shipper, inform the driver and send the broker a written update.",
+    items: [
+      "Driver, broker and shipper calls",
+      "Receiver and appointment follow-up",
+      "Delay and exception notifications",
+      "Call escalation and status reports",
+      "Business email and phone support",
+    ],
+  },
+  {
+    id: "documentation-back-office",
+    icon: FileText,
+    title: "Billing & back office",
+    lead: "Get the paperwork for each trip ready for invoicing.",
+    example:
+      "After delivery, we match the signed proof of delivery to the rate confirmation and flag anything missing before the invoice goes out.",
+    items: [
+      "Bills of lading and proof of delivery",
+      "Carrier packets and certificates of insurance",
+      "Detention, lumper and cancellation records",
+      "Invoice preparation and factoring support",
+      "Payment follow-up and digital filing",
+    ],
+  },
+  {
+    id: "compliance-safety",
+    icon: ShieldCheck,
+    title: "Compliance & safety administration",
+    lead: "Track renewal dates and keep driver and equipment files organized.",
+    example:
+      "Ahead of a permit expiry, we flag the renewal date and organize the supporting documents for your team to review.",
+    items: [
+      "Permit and insurance renewal reminders",
+      "Driver and vehicle records",
+      "Hours of service and ELD review assistance",
+      "Safety files and audit preparation",
+      "US and Canadian filing and border paperwork assistance",
+    ],
+  },
+  {
+    id: "roadside-emergency",
+    icon: Wrench,
+    title: "Roadside coordination",
+    lead: "Coordinate assistance and revised schedules when a truck stops unexpectedly.",
+    example:
+      "For a roadside breakdown, we can locate a nearby repair provider, relay the options for approval and update the delivery appointment.",
+    items: [
+      "Tow, tire and mechanic coordination",
+      "Breakdown notifications",
+      "Alternative service provider research",
+      "Appointment changes and delivery updates",
+      "Recovery planning support",
+    ],
+  },
+  {
+    id: "carrier-growth",
+    icon: ChartNoAxesCombined,
+    title: "Carrier growth & business development",
+    lead: "Build a consistent process for finding new business and following up.",
+    example:
+      "When you add a truck, we can research suitable lanes and organize follow-ups with the contacts you want to develop.",
+    items: [
+      "Sales outreach assistance",
+      "Broker and shipper relationship support",
+      "Prospect and CRM administration",
+      "Lane expansion research",
+      "Customer follow-up and performance reporting",
+    ],
+  },
+]
+export const processSteps = [
+  [
+    "Tell us about your fleet",
+    "Share your equipment, preferred lanes, home time, working hours and the parts of your day you would like us to handle.",
+  ],
+  [
+    "Agree on your service",
+    "We confirm your scope, fees, currency and start date in an Order Confirmation. Work begins once the agreed authorization is in place.",
+  ],
+  [
+    "Review the load",
+    "We present suitable opportunities with the rate, timing and trip details. You decide which loads to accept and contract directly under your own authority.",
+  ],
+  [
+    "Stay informed on the road",
+    "Your dispatcher coordinates pickup and delivery appointments, tracks progress and communicates delays to the right people.",
+  ],
+  [
+    "Close out the trip",
+    "We follow up on delivery paperwork and, when included in your plan, prepare billing records and track outstanding items. RTS sends its own service invoices by email.",
+  ],
+]
+export const plans = [
+  {
+    name: "RTS Dispatch",
+    slug: "dispatch",
+    percent: 6,
+    summary:
+      "For carriers who need dispatch coverage while managing their own back office.",
+    items: [
+      "Load search and rate negotiation",
+      "Driver and broker communication",
+      "Trip planning and appointment scheduling",
+      "Tracking, check calls and ETA updates",
+      "Rate confirmations and proof of delivery",
+      "Basic operational updates and reminders",
+    ],
+  },
+  {
+    name: "RTS Operations",
+    slug: "operations",
+    percent: 10,
+    summary:
+      "For fleets that want one team to coordinate trips, documentation and office work.",
+    items: [
+      "Everything in RTS Dispatch",
+      "Compliance calendars and file reviews",
+      "Billing, factoring and payment follow-up",
+      "Business phone and email support",
+      "Roadside and border paperwork coordination",
+      "Business development and reporting",
+    ],
+  },
+]
+// Illustrative amounts carried forward from the supplied estimator.
+// The two markets are independent. Confirm both rate cards with RTS before production.
+export const rates = { USD: [359, 599], CAD: [359, 599] } as const
+export type Market = keyof typeof rates
+export function money(n: number, currency: Market) {
+  return currency + " $" + n.toLocaleString("en-US")
+}

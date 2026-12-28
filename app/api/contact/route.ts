@@ -1,77 +1,99 @@
-import { NextResponse } from "next/server"
-import type { NextRequest } from "next/server"
-
 const MAILTRAP_SEND_URL = "https://send.api.mailtrap.io/api/send"
+const DEFAULT_INBOX = "contactus@radiancetrucking.com"
+const fail = (error: string, status: number) =>
+  Response.json({ error }, { status })
+const singleLine = (s: string) => !/[\r\n]/.test(s) && !s.includes("\0")
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
+  if (Number(req.headers.get("content-length")) > 32768)
+    return fail("Enquiry too long.", 413)
+  const body = await req.json().catch(() => null)
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return fail("Invalid enquiry.", 400)
+  }
+
+  if (body.website) return fail("Invalid enquiry.", 400)
+  const read = (key: string): string =>
+    typeof body[key] === "string" ? body[key].trim() : ""
+  const name = read("fullName")
+  const company = read("companyName")
+  const email = read("emailAddress")
+  const phone = read("phoneNumber")
+  const message = read("message")
+  // The existing homepage sends its equipment and lane information under truckCount.
+  const details = read("details") || read("truckCount")
+
+  if (details === "Website enquiry" && !message)
+    return fail("Enter a message.", 400)
+  if (
+    !name ||
+    name.length > 120 ||
+    company.length > 200 ||
+    details.length > 700 ||
+    message.length > 5000 ||
+    ![name, company, email, phone, details].every(singleLine)
+  ) {
+    return fail("Check your name and enquiry details.", 400)
+  }
+  if (!email && !phone)
+    return fail("Provide a phone number or email address.", 400)
+  if (
+    email &&
+    (email.length > 254 ||
+      !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email))
+  ) {
+    return fail("Enter a valid email address.", 400)
+  }
+  const digits = phone.replace(/\D/g, "")
+  if (
+    phone &&
+    (phone.length > 35 ||
+      !/^\+?[\d(). -]+$/.test(phone) ||
+      digits.length < 7 ||
+      digits.length > 15)
+  ) {
+    return fail("Enter a valid phone number, including the area code.", 400)
+  }
+
+  const apiToken = process.env.MAILTRAP_API_TOKEN
+  const unavailable =
+    "We could not confirm sending. Please call or email the RTS operations desk."
+  if (!apiToken) return fail(unavailable, 503)
+
+  const text = [
+    email
+      ? "New enquiry from the RTS website"
+      : "Callback requested. Please phone this carrier.",
+    "Name: " + name,
+    "Company: " + (company || "Not provided"),
+    "Phone: " + (phone || "Not provided"),
+    "Email: " + (email || "Not provided"),
+    "Enquiry details: " + (details || "Not provided"),
+    "",
+    message || "No additional message.",
+  ].join("\n")
+
   try {
-    const body = await req.json()
-    const { fullName, companyName, phoneNumber, emailAddress, truckCount, message } = body
-
-    if (!fullName || !phoneNumber || !emailAddress || !message) {
-      return NextResponse.json(
-        { error: "Name, phone, email, and message are required." },
-        { status: 400 }
-      )
-    }
-
-    const apiToken = process.env.MAILTRAP_API_TOKEN
-    const emailTo = process.env.EMAIL_TO || "contactus@radiancetrucking.com"
-    const emailFrom = process.env.EMAIL_FROM || "contactus@radiancetrucking.com"
-
-    if (!apiToken) {
-      return NextResponse.json(
-        { error: "Mailtrap API token is not configured." },
-        { status: 500 }
-      )
-    }
-
-    const html = `
-      <div style="font-family: Arial, sans-serif; color: #111; line-height: 1.6; max-width: 600px;">
-        <h2 style="color: #0D183D; border-bottom: 2px solid #FF1E2D; padding-bottom: 8px;">New 'Get a Dispatcher' Inquiry</h2>
-        <p><strong>Name:</strong> ${fullName}</p>
-        <p><strong>Company / Carrier:</strong> ${companyName || "N/A"}</p>
-        <p><strong>Phone:</strong> ${phoneNumber}</p>
-        <p><strong>Email:</strong> ${emailAddress}</p>
-        <p><strong>Active Trucks:</strong> ${truckCount || "1"}</p>
-        <p><strong>Operational Details / Message:</strong></p>
-        <div style="background-color: #f4f6f8; padding: 12px; border-radius: 6px;">
-          ${message.replace(/\n/g, "<br />")}
-        </div>
-      </div>
-    `
-
-    const apiResponse = await fetch(MAILTRAP_SEND_URL, {
+    const response = await fetch(MAILTRAP_SEND_URL, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Api-Token": apiToken,
-      },
+      headers: { "Content-Type": "application/json", "Api-Token": apiToken },
+      signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
-        from: { email: emailFrom, name: "RTS Dispatch Inquiry" },
-        to: [{ email: emailTo }],
-        subject: `New Dispatch Inquiry: ${fullName} (${companyName || "Carrier"})`,
-        text: `Name: ${fullName}\nCompany: ${companyName}\nPhone: ${phoneNumber}\nEmail: ${emailAddress}\nTrucks: ${truckCount}\nMessage: ${message}`,
-        html,
-        reply_to: { email: emailAddress, name: fullName },
+        from: {
+          email: process.env.EMAIL_FROM || DEFAULT_INBOX,
+          name: "RTS Dispatch Inquiry",
+        },
+        to: [{ email: process.env.EMAIL_TO || DEFAULT_INBOX }],
+        subject: (email ? "RTS enquiry - " : "RTS callback - ") + name,
+        text,
+        ...(email ? { reply_to: { email, name } } : {}),
       }),
     })
-
-    if (!apiResponse.ok) {
-      const errorBody = await apiResponse.text()
-      console.error("Mailtrap send error:", apiResponse.status, errorBody)
-      return NextResponse.json(
-        { error: "Failed to send email through Mailtrap." },
-        { status: 502 }
-      )
+    if (!response.ok || (await response.json())?.success !== true) {
+      return fail(unavailable, 502)
     }
-
-    return NextResponse.json({ success: true })
-  } catch (error) {
-    console.error("Contact API error:", error)
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Server error." },
-      { status: 500 }
-    )
+    return Response.json({ success: true })
+  } catch {
+    return fail(unavailable, 502)
   }
 }
