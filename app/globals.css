@@ -191,7 +191,7 @@ svg {
   backdrop-filter: blur(6px);
 }
 .glass:hover,
-.arrows button:hover {
+.arrows button:hover span {
   background: white;
   color: var(--ink);
 }
@@ -367,30 +367,22 @@ svg {
   align-items: center;
   margin-top: 32px;
 }
-.slidebar,
-.position,
-.segments,
-.arrows {
-  display: flex;
-  align-items: center;
+/* The two sides of the artwork are click targets. Keep links and selectors above them. */
+.heroWrap {
+  z-index: 1;
+  pointer-events: none;
 }
-.slidebar {
-  position: absolute;
-  bottom: 5.9%;
-  left: 0;
-  right: 0;
-  justify-content: space-between;
-}
-.position {
-  gap: 16px;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-.position span {
-  color: #ffffffbf;
+.heroWrap a,
+.segments button {
+  pointer-events: auto;
 }
 .segments {
-  gap: 5px;
+  display: flex;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: clamp(24px, 2.3vw, 38px);
+  gap: 6px;
 }
 .segments button {
   width: 44px;
@@ -411,19 +403,38 @@ svg {
   background: white;
 }
 .arrows {
-  gap: 12px;
+  position: absolute;
+  inset: 0;
+  display: flex;
 }
 .arrows button {
-  background: #08152c36;
+  width: 50%;
+  display: flex;
+  align-items: center;
+  padding-inline: clamp(10px, 1.3vw, 28px);
+}
+.arrows button:last-child {
+  justify-content: flex-end;
+}
+.arrows button span {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: clamp(36px, 3.6vw, 46px);
+  aspect-ratio: 1;
+  background: #06142b87;
+  backdrop-filter: blur(8px);
   border: 1px solid #ffffff91;
   border-radius: 50%;
   transition:
     background 0.18s,
     color 0.18s;
+}
+.arrows button:focus-visible {
+  outline: none;
+}
+.arrows button:focus-visible span {
+  outline: 3px solid white;
+  outline-offset: 4px;
 }
 .trust {
   border-bottom: 1px solid var(--line);
@@ -1526,22 +1537,8 @@ select:focus {
     width: 17px;
     height: 17px;
   }
-  .slidebar {
-    bottom: 20px;
-  }
-  .arrows {
-    gap: 9px;
-  }
-  .arrows button {
-    width: 41px;
-    height: 41px;
-  }
-  .position {
-    font-size: 13px;
-    gap: 12px;
-  }
   .segments {
-    gap: 4px;
+    bottom: 16px;
   }
   .segments button {
     width: 32px;

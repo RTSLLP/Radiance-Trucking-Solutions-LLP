@@ -123,12 +123,10 @@
 .hero .glass:hover {
   background: white;
 }
-.arrows button {
-  background: #06142b69;
-  backdrop-filter: blur(8px);
-}
-.slidebar {
-  bottom: clamp(24px, 2.3vw, 38px);
+@media (min-width: 761px) and (max-width: 1200px) {
+  .heroWrap {
+    max-width: calc(100% - 124px);
+  }
 }
 @media (min-width: 1900px) {
   .heroArt {
@@ -252,8 +250,9 @@
       #07162ea1 94%
     );
   }
-  .slidebar {
-    bottom: 16px;
+  .arrows {
+    top: auto;
+    height: var(--posterHeight);
   }
   .hero .actions {
     margin-top: 19px;
@@ -277,9 +276,6 @@
   }
   .hero p {
     font-size: 13.8px;
-  }
-  .hero .position {
-    gap: 8px;
   }
   .hero .segments button {
     width: 26px;
@@ -725,16 +721,14 @@
     0 5cqw 6cqw #0208166e;
   border: 1px solid #ffffff54;
 }
-.pass img {
+.passMark {
   position: absolute;
-  top: 12%;
+  top: 14%;
   left: 8%;
-  width: 22%;
-  height: 16%;
-  object-fit: contain;
-  object-position: left center;
+  width: 24%;
+  height: auto;
 }
-.pass > svg:first-of-type {
+.passIcon {
   position: absolute;
   top: 13%;
   right: 7%;

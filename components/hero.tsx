@@ -55,6 +55,13 @@ export default function Hero() {
       className={"hero " + s.image}
       aria-label="Carrier services"
       aria-roledescription="carousel"
+      onKeyDown={(e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault()
+          slide(e.key === "ArrowLeft" ? -1 : 1)
+        }
+      }}
       onTouchStart={(e) => {
         const p = e.touches[0]
         start.current = e.touches.length === 1 ? [p.clientX, p.clientY] : null
@@ -114,30 +121,28 @@ export default function Hero() {
             </div>
           </div>
         </div>
-        <div className="slidebar">
-          <div className="position">
-            <strong>0{index + 1}</strong>
-            <div className="segments">
-              {slides.map((x, i) => (
-                <button
-                  aria-label={"Show slide " + (i + 1)}
-                  aria-current={i === index}
-                  key={x.image}
-                  onClick={() => select(i)}
-                />
-              ))}
-            </div>
-            <span>03</span>
-          </div>
-          <div className="arrows">
-            <button aria-label="Previous slide" onClick={() => slide(-1)}>
-              <ArrowLeft size={20} />
-            </button>
-            <button aria-label="Next slide" onClick={() => slide(1)}>
-              <ArrowRight size={20} />
-            </button>
-          </div>
+        <div className="segments" role="group" aria-label="Choose a slide">
+          {slides.map((x, i) => (
+            <button
+              aria-label={"Show slide " + (i + 1)}
+              aria-current={i === index}
+              key={x.image}
+              onClick={() => select(i)}
+            />
+          ))}
         </div>
+      </div>
+      <div className="arrows">
+        <button aria-label="Previous slide" onClick={() => slide(-1)}>
+          <span>
+            <ArrowLeft size={20} />
+          </span>
+        </button>
+        <button aria-label="Next slide" onClick={() => slide(1)}>
+          <span>
+            <ArrowRight size={20} />
+          </span>
+        </button>
       </div>
     </section>
   )
