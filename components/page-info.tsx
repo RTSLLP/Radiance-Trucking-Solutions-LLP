@@ -1,4 +1,4 @@
-import { pages, pageUrl, type PublicPath } from "@/lib/metadata"
+import { pages, pageUrl, shareImage, type PublicPath } from "@/lib/metadata"
 import { company, plans, serviceList } from "@/lib/rts"
 
 const home = pageUrl("/")
@@ -96,6 +96,7 @@ export function PageInfo({ path }: { path: PublicPath }) {
           : "WebPage",
     "@id": url + "#page",
     url,
+    primaryImageOfPage: shareImage(path),
     name: title,
     description,
     inLanguage: "en",
