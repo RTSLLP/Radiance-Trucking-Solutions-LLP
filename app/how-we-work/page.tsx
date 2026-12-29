@@ -15,11 +15,11 @@ const questions = [
   ],
   [
     "When does the load fee apply?",
-    "The Load Sourcing & Coordination Fee applies only when RTS sources the opportunity and performs the agreed coordination. Loads you find independently are excluded.",
+    "We apply the load fee only to the linehaul amount for completed loads that RTS finds and coordinates. You pay no load fee on freight you find yourself.",
   ],
   [
     "How will I receive my invoices?",
-    "We email your invoice every two weeks for biweekly payment. Your Order Confirmation sets the currency, fees, timing and due dates. Freight payments go directly to your business or its designated payee.",
+    "We email you an invoice every two weeks. Your Order Confirmation lists the fees, currency and payment due dates. Freight payments go directly to your business or its designated payee.",
   ],
   [
     "What equipment can I discuss with a dispatcher?",

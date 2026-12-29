@@ -53,9 +53,9 @@ export function Registrations() {
     <div className="credentials" aria-label="Company registrations">
       {(
         [
-          [Building2, "LLP registration", company.llpin],
+          [Building2, "LLPIN", company.llpin],
           [FileCheck2, "GSTIN", company.gstin],
-          [Globe2, "Import Export Code (IEC)", company.iec],
+          [Globe2, "Importer-Exporter Code (IEC)", company.iec],
         ] as const
       ).map(([Icon, title, number]) => (
         <div key={String(title)}>
