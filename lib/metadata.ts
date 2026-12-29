@@ -142,11 +142,13 @@ export const publicPaths = Object.keys(pages) as PublicPath[]
 export const pageUrl = (path: PublicPath) => new URL(path, company.site).href
 export const cardSlug = (path: PublicPath) => (path.slice(1) || "home") + ".png"
 
+export const shareImage = (path: PublicPath) => company.site + "/share/" + cardSlug(path)
+
 export function meta(path: PublicPath): Metadata {
   const { title, description, keywords, share } = pages[path]
   const url = pageUrl(path)
   const image = {
-    url: company.site + "/share/" + cardSlug(path),
+    url: shareImage(path),
     alt: "Radiance Trucking Solutions — " + share,
     width: 1200,
     height: 630,

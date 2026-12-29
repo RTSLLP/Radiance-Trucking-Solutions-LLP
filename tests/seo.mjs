@@ -73,6 +73,8 @@ for (const url of urls) {
   )
   const page = graph.find((x) => x["@id"] === url.href + "#page")
   assert.equal(page.url, url.href)
+  assert.equal(page.primaryImageOfPage, image.href)
+  assert.match(image.pathname, /^\/share\/[a-z-]+\.png$/)
   if (path !== "/")
     assert.equal(
       graph
@@ -88,6 +90,11 @@ for (const url of urls) {
       assert.ok(anchor && html.includes('id="' + anchor + '"'), item.url)
     }
   }
+}
+for (const old of ["/full-logo.jpeg", "/app_logo.jpeg", "/global-mark.jpeg"]) {
+  const redirect = await fetch(base + old, { redirect: "manual" })
+  assert.equal(redirect.status, 308)
+  assert.equal(new URL(redirect.headers.get("location"), base).pathname, "/share/home.png")
 }
 for (const set of [titles, descriptions, cards])
   assert.equal(set.size, paths.length)
