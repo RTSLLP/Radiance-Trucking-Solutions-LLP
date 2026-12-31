@@ -56,13 +56,7 @@ export function Pricing() {
   const { market, setMarket } = useCurrency()
   const [plan, pick] = useState(0)
   const [count, setCount] = useState("1")
-  const [invoice, setInvoice] = useState(false)
-  // A month's freight must never carry over to a two-week invoice.
-  const [amounts, setAmounts] = useState({ month: "", fortnight: "" })
-  const period = invoice ? "fortnight" : "month"
-  const linehaul = amounts[period]
-  const enter = (value: string) =>
-    setAmounts((prev) => ({ ...prev, [period]: value }))
+  const [linehaul, enter] = useState("")
   const trucks = Number(count)
   const countValid = /^[1-9]\d{0,2}$/.test(count)
   const amountValid = linehaul === "" || /^\d{1,9}(\.\d{0,2})?$/.test(linehaul)
@@ -70,7 +64,7 @@ export function Pricing() {
   const f = (n: number) => money(n, market)
   const monthlyRate = rates[market][plan]
   const monthlyBase = monthlyRate * trucks
-  const baseCents = invoice ? twoWeekCents(monthlyBase) : monthlyBase * 100
+  const baseCents = monthlyBase * 100
   const percent = plans[plan].percent
   const feeCents = Math.round(
     (Math.round(Number(linehaul) * 100) * percent) / 100,
@@ -102,7 +96,7 @@ export function Pricing() {
       </div>
       <div className="billingLine">
         <span>
-          <CalendarDays size={19} /> We email invoices every two weeks.
+          <CalendarDays size={19} /> Base fee every 14 days. Sourcing fee once a month.
         </span>
         <a href="#estimate">
           Estimate my cost <ArrowDown size={16} />
@@ -125,8 +119,8 @@ export function Pricing() {
             </div>
             <p className="fee">+ {p.percent}% on eligible loads</p>
             <small>
-              Only on the linehaul for completed loads RTS finds and coordinates
-              for you.
+              Billed monthly on the linehaul for loads RTS finds and coordinates,
+              once you deliver them.
             </small>
             <ul className="checklist">
               {p.items.map((t) => (
@@ -172,17 +166,9 @@ export function Pricing() {
         id="estimate"
         aria-labelledby="estimate-title"
       >
-        <div className="estimateHead">
-          <h2 id="estimate-title">Estimate your cost</h2>
-          <div className="switch" role="group" aria-label="Estimate period">
-            <button aria-pressed={!invoice} onClick={() => setInvoice(false)}>
-              Monthly
-            </button>
-            <button aria-pressed={invoice} onClick={() => setInvoice(true)}>
-              Every 2 weeks
-            </button>
-          </div>
-        </div>
+        <h2 id="estimate-title" className="estimateHead">
+          Estimate your monthly cost
+        </h2>
         <div className="estimateForm">
           <label htmlFor="plan">Service plan</label>
           <select
@@ -231,8 +217,7 @@ export function Pricing() {
             </p>
           )}
           <label htmlFor="linehaul">
-            {invoice ? "Freight for these 2 weeks" : "Freight for the month"} (
-            {market})
+            Monthly linehaul across all trucks ({market})
           </label>
           <input
             id="linehaul"
@@ -254,9 +239,9 @@ export function Pricing() {
             </p>
           )}
           <p id="freight-help">
-            Use the linehaul amount on each rate confirmation for completed
-            loads RTS found and coordinated. Leave out extra charges and loads
-            you found yourself.
+            Add up the linehaul on rate confirmations for loads you delivered
+            this month that RTS found and coordinated. Exclude extra charges
+            and loads you found yourself.
           </p>
           <button
             className="freightExample"
@@ -267,24 +252,30 @@ export function Pricing() {
         </div>
         <div className="total">
           <div aria-live="polite" aria-atomic="true">
-            <h3>{invoice ? "Two-week estimate" : "Monthly estimate"}</h3>
+            <h3>{plans[plan].name}</h3>
             {valid ? (
               <>
                 <dl>
                   <div>
                     <dt>
-                      Base for {trucks} {trucks === 1 ? "truck" : "trucks"}
+                      Monthly base for {trucks} {trucks === 1 ? "truck" : "trucks"}
                     </dt>
                     <dd>{f(baseCents / 100)}</dd>
                   </div>
                   <div>
-                    <dt>{percent}% load fee</dt>
+                    <dt>{percent}% monthly sourcing fee</dt>
                     <dd>{linehaul ? f(feeCents / 100) : "Not included"}</dd>
                   </div>
                 </dl>
-                <span>{linehaul ? "Estimated total" : "Base fee only"}</span>
+                <span>{linehaul ? "Estimated monthly total" : "Monthly base only"}</span>
                 <strong>{f((baseCents + feeCents) / 100)}</strong>
                 <p>Before taxes and third-party costs</p>
+                <p className="basePayment">
+                  Every 14 days, you pay{" "}
+                  {(baseCents * 12) % 26 !== 0 ? "about " : ""}
+                  <b>{f(twoWeekCents(monthlyBase) / 100)}</b> toward the
+                  monthly base. We bill sourcing fees once a month.
+                </p>
               </>
             ) : (
               <p>Check the highlighted fields to see your estimate.</p>
@@ -304,9 +295,15 @@ export function Pricing() {
             <CalendarDays size={21} aria-hidden="true" /> How billing works
           </h3>
           <p>
-            We email you an invoice every two weeks. It covers the base fee for
-            those two weeks plus any load fees for that period. If you find all
-            your own loads, you pay only the base fee.
+            <b>Subscription.</b> No advance payment. We email your first base
+            invoice on day 14 and every 14 days after that. Payment is due
+            within seven calendar days of each invoice.
+          </p>
+          <p>
+            <b>Sourcing.</b> After each calendar month ends, we bill once for
+            eligible deliveries that month. A load picked up in January and
+            delivered in February counts toward February. If you find all your
+            own loads, you pay only the base fee.
           </p>
           <details className="billExample">
             <summary>How do you calculate the two-week base fee?</summary>

@@ -155,7 +155,7 @@ export const processSteps = [
   ],
   [
     "Close out the trip",
-    "We follow up on delivery paperwork and, when included in your plan, prepare billing records and track outstanding items. We email our service invoices every two weeks.",
+    "We follow up on delivery paperwork and, when included in your plan, prepare billing records and track outstanding items. We bill the base fee every 14 days and sourcing fees monthly.",
   ],
 ]
 export const plans = [

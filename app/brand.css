@@ -299,16 +299,6 @@
 .billingNote {
   grid-column: 1 / -1;
 }
-.estimateHead {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-}
-.estimateHead .switch {
-  flex: none;
-  background: #e1e7f0;
-}
 .estimateForm > input {
   display: block;
   width: 100%;
@@ -380,6 +370,15 @@
   overflow-wrap: anywhere;
   line-height: 1.25;
   margin-top: 3px;
+}
+.total .basePayment {
+  border-top: 1px solid #ffffff3d;
+  padding-top: 14px;
+  margin-top: 16px;
+  line-height: 1.55;
+}
+.basePayment b {
+  color: white;
 }
 .total .btn {
   width: 100%;
@@ -824,13 +823,6 @@ html:has(.cookies) {
     grid-template-columns: 1fr;
     gap: 24px;
     margin-top: 32px;
-  }
-  .estimateHead {
-    flex-direction: column;
-    align-items: start;
-  }
-  .estimateHead .switch button {
-    padding-inline: 4px;
   }
   .total {
     padding: 22px;
