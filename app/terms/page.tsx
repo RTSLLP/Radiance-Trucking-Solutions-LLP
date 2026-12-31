@@ -22,7 +22,7 @@ const sections = [
   ],
   [
     "Fees and currency",
-    "Fees, billing cycle, active truck basis, currency and any Load Sourcing & Coordination Fee are controlled by the accepted Order Confirmation. Our standard plans spread 12 monthly base fees across 26 biweekly payments, plus applicable load fees. We email invoices every two weeks. U.S. clients are quoted and billed in USD and Canadian clients in CAD. The load fee applies only to loads sourced and coordinated by RTS. Loads the carrier sources independently are excluded.",
+    "Your accepted Order Confirmation sets your rates, active trucks and currency (USD for U.S. clients and CAD for Canadian clients). Standard plans spread 12 monthly base fees over 26 payments. We invoice the base fee on day 14 and every 14 days thereafter. We bill the sourcing fee once a month on linehaul for loads RTS finds and coordinates, grouped by calendar month of delivery. No sourcing fee applies to loads you find yourself. Each invoice is due within seven calendar days.",
   ],
   [
     "Data and confidentiality",

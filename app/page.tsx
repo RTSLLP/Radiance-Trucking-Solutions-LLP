@@ -23,8 +23,8 @@ import Link from "next/link"
 const values = [
   {
     icon: Headset,
-    title: "24/7 operations desk",
-    description: "Support across time zones",
+    title: "Dedicated support",
+    description: "Hours agreed with your team",
   },
   {
     icon: ShieldCheck,

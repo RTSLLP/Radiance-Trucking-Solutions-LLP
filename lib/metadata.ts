@@ -66,7 +66,7 @@ export const pages = {
     name: "Pricing",
     title: "Truck Dispatch Fees & Monthly Cost Calculator | RTS",
     description:
-      "Compare RTS Dispatch and RTS Operations in USD or CAD. Calculate monthly fees per truck, see biweekly payments and learn which loads qualify for the 6% or 8% fee.",
+      "Compare RTS Dispatch and RTS Operations in USD or CAD. Estimate your 14-day base payment and monthly 6% or 8% sourcing fee on eligible deliveries.",
     keywords: [
       "RTS Dispatch pricing",
       "RTS Operations pricing",

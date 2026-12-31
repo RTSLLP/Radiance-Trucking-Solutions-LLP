@@ -14,12 +14,12 @@ const questions = [
     "Yes. Tell us which relationships and lanes you want to maintain. We agree on who handles each contact and which activities you authorize.",
   ],
   [
-    "When does the load fee apply?",
-    "We apply the load fee only to the linehaul amount for completed loads that RTS finds and coordinates. You pay no load fee on freight you find yourself.",
+    "Which loads count toward the monthly sourcing fee?",
+    "We use the delivery date to group loads by calendar month. The fee applies only to the linehaul for loads RTS finds and coordinates. Loads still in transit count in the month you deliver them. Loads you find yourself carry no sourcing fee.",
   ],
   [
     "How will I receive my invoices?",
-    "We email you an invoice every two weeks. Your Order Confirmation lists the fees, currency and payment due dates. Freight payments go directly to your business or its designated payee.",
+    "We email your first subscription invoice on day 14 and then every 14 days. We bill sourcing fees once a month after month-end. You have seven calendar days to pay each invoice. Freight payments go directly to your business or its designated payee.",
   ],
   [
     "What equipment can I discuss with a dispatcher?",
